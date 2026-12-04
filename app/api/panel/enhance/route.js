@@ -5,6 +5,7 @@ import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { enhanceBoqAndContent } from "@/lib/enhancer";
 import { getWritableDataDir } from "@/lib/storage";
+import { sbDownloadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -25,7 +26,10 @@ export async function POST(req) {
     try {
       workbookBuffer = await fs.readFile(filePath);
     } catch {
-      return Response.json({ error: `Uploaded Excel file not found: ${safeFile}` }, { status: 404 });
+      workbookBuffer = await sbDownloadFile(`uploads/${safeBatch}/${safeFile}`);
+      if (!workbookBuffer) {
+        return Response.json({ error: `Uploaded Excel file not found: ${safeFile}` }, { status: 404 });
+      }
     }
   }
 
@@ -37,7 +41,10 @@ export async function POST(req) {
       const buf = await fs.readFile(path.join(uploadDir, safeVFile));
       vendorWorkbooks.push({ name: v.name || safeVFile.replace(/\.[^.]+$/, ""), buffer: buf });
     } catch {
-      // skip missing vendor file
+      const sbBuf = await sbDownloadFile(`uploads/${safeBatch}/${safeVFile}`);
+      if (sbBuf) {
+        vendorWorkbooks.push({ name: v.name || safeVFile.replace(/\.[^.]+$/, ""), buffer: sbBuf });
+      }
     }
   }
 

@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { getWritableDataDir } from "@/lib/storage";
+import { sbUploadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -35,6 +36,7 @@ export async function POST(req) {
     const buf = Buffer.from(await file.arrayBuffer());
     const dest = path.join(uploadDir, safeName);
     await fs.writeFile(dest, buf);
+    await sbUploadFile(`uploads/${String(batchId).replace(/[^a-zA-Z0-9_-]/g, "")}/${safeName}`, buf, file.type || "application/octet-stream");
     const docType = classifyDocType(safeName, file.type);
     uploaded.push({
       id: crypto.randomUUID().slice(0, 8),

@@ -3,9 +3,10 @@ import path from "path";
 import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
-import { getProposal } from "@/lib/proposals";
+import { getProposalAsync, saveProposalAsync } from "@/lib/proposals";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
 import { getWritableDataDir, getWritablePublicUploadDir } from "@/lib/storage";
+import { sbDownloadFile, sbUploadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -18,11 +19,11 @@ export async function POST(req) {
 
   // Publishing an existing draft from the Preview Bar
   if (mode === "publish" && body?.slug && !body?.projectTitle) {
-    const existing = getProposal(String(body.slug).trim());
+    const existing = await getProposalAsync(String(body.slug).trim());
     if (!existing) return Response.json({ error: "Draft proposal not found" }, { status: 404 });
 
     const updated = { ...existing, status: "published", publishedAt: new Date().toISOString() };
-    await fs.writeFile(path.join(getWritableDataDir("proposals"), `${existing.slug}.json`), JSON.stringify(updated, null, 2), "utf8");
+    await saveProposalAsync(updated);
 
     const origin = req.headers.get("origin") || "";
     const clientUrl = `${origin}/p/${existing.slug}`;
@@ -103,11 +104,20 @@ export async function POST(req) {
 
   for (const f of body.files || []) {
     if (!batchId || !f.name) continue;
-    const src = path.join(uploadDir, path.basename(f.name));
-    const dest = path.join(publicDir, path.basename(f.name));
+    const baseName = path.basename(f.name);
+    const src = path.join(uploadDir, baseName);
+    const dest = path.join(publicDir, baseName);
     try {
-      await fs.copyFile(src, dest);
-      const url = `${urlPrefix}/${path.basename(f.name)}`;
+      let buf = null;
+      try {
+        buf = await fs.readFile(src);
+      } catch {
+        buf = await sbDownloadFile(`uploads/${batchId}/${baseName}`);
+      }
+      if (!buf) continue;
+      await fs.writeFile(dest, buf);
+      await sbUploadFile(`public/${slug}/${baseName}`, buf, f.mime || "application/octet-stream");
+      const url = `${urlPrefix}/${baseName}`;
       if (f.docType === "image") {
         if (f.category === "2d-drawing") {
           drawings.push([url, url, f.room || f.description || f.originalName || "2D Plan", f.description || "Detail from the final plan"]);
@@ -126,7 +136,7 @@ export async function POST(req) {
   }
 
   // Use sunrays-1306 as structural template for company terms/team defaults if omitted
-  const template = getProposal("sunrays-1306");
+  const template = await getProposalAsync("sunrays-1306");
   const totalRec = (body.lines || []).reduce((s, l) => s + Number(l[6] || l[4] || 0) * Number(l[7] || l[5] || 0), 0);
   const contractValue = Number(body.contractValue || totalRec || 1500000);
   const fee = body.fee !== undefined && body.fee !== "" ? Number(body.fee) : 100000;
@@ -209,8 +219,7 @@ export async function POST(req) {
     },
   };
 
-  const outPath = path.join(getWritableDataDir("proposals"), `${slug}.json`);
-  await fs.writeFile(outPath, JSON.stringify(proposalJson, null, 2), "utf8");
+  await saveProposalAsync(proposalJson);
 
   const origin = req.headers.get("origin") || "";
   const clientUrl = `${origin}/p/${slug}`;

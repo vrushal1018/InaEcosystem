@@ -3,9 +3,10 @@ import path from "path";
 import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
-import { getProposal } from "@/lib/proposals";
+import { getProposalAsync, saveProposalAsync } from "@/lib/proposals";
 import { auditWorkbookMath, cleanText, enhanceBoqAndContent, normalizeUnit } from "@/lib/enhancer";
 import { getWritableDataDir } from "@/lib/storage";
+import { sbDownloadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -21,7 +22,7 @@ export async function POST(req) {
   );
   if (!slug) return Response.json({ error: "slug is required" }, { status: 400 });
 
-  const data = getProposal(slug);
+  const data = await getProposalAsync(slug);
   if (!data) return Response.json({ error: "Proposal not found" }, { status: 404 });
 
   // Content-hash check: if sheet & lines haven't changed since last AI enhancement (and not a calculation check), skip AI call
@@ -62,15 +63,23 @@ export async function POST(req) {
   const srcPrimary = data.sourceFiles?.primaryExcel;
   if (srcBatch && srcPrimary) {
     try {
-      const uploadDir = getWritableDataDir("uploads", String(srcBatch).replace(/[^a-zA-Z0-9_-]/g, ""));
-      const primaryBuf = await fs.readFile(path.join(uploadDir, path.basename(srcPrimary)));
+      const safeB = String(srcBatch).replace(/[^a-zA-Z0-9_-]/g, "");
+      const uploadDir = getWritableDataDir("uploads", safeB);
+      let primaryBuf = null;
+      try {
+        primaryBuf = await fs.readFile(path.join(uploadDir, path.basename(srcPrimary)));
+      } catch {
+        primaryBuf = await sbDownloadFile(`uploads/${safeB}/${path.basename(srcPrimary)}`);
+      }
+      if (!primaryBuf) throw new Error(`Missing ${srcPrimary}`);
       const vendorWorkbooks = [];
       for (const v of data.sourceFiles?.vendorExcels || []) {
         try {
           const vb = await fs.readFile(path.join(uploadDir, path.basename(v.filename)));
           vendorWorkbooks.push({ name: v.name, filename: v.filename, buffer: vb });
         } catch {
-          // skip missing vendor file
+          const sbVb = await sbDownloadFile(`uploads/${safeB}/${path.basename(v.filename)}`);
+          if (sbVb) vendorWorkbooks.push({ name: v.name, filename: v.filename, buffer: sbVb });
         }
       }
 
@@ -267,8 +276,7 @@ ${payload}`;
     lastEnhancedAt: new Date().toISOString(),
   };
 
-  const outPath = path.join(getWritableDataDir("proposals"), `${slug}.json`);
-  await fs.writeFile(outPath, JSON.stringify(updated, null, 2), "utf8");
+  await saveProposalAsync(updated);
 
   appendAuditLog({
     actor: session.uniqueId,

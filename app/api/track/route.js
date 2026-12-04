@@ -1,7 +1,7 @@
 import { getClientIp } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { sendMail, renderInaEmail } from "@/lib/mailer";
-import { getProposal } from "@/lib/proposals";
+import { getProposalAsync } from "@/lib/proposals";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -16,7 +16,7 @@ export async function POST(req) {
   const event = body?.event === "worked" ? "worked" : body?.event === "read" ? "read" : "";
   if (!slug || !event) return Response.json({ error: "slug and valid event required" }, { status: 400 });
 
-  const data = getProposal(slug);
+  const data = await getProposalAsync(slug);
   if (!data) return Response.json({ error: "unknown proposal" }, { status: 404 });
 
   const notifyTo = process.env.ISW_NOTIFY_EMAIL || process.env.SMTP_USER;

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getProposal, listProposals } from "@/lib/proposals";
+import { getProposal, getProposalAsync, listProposals } from "@/lib/proposals";
 import { getCurrentSession } from "@/lib/auth";
 import { BrandSymbols } from "@/components/Brand";
 import Header from "@/components/Header";
@@ -13,13 +13,13 @@ export const dynamic = "force-dynamic";
 
 export function generateStaticParams() { return listProposals().map((slug) => ({ slug })); }
 
-export function generateMetadata({ params }) {
-  const p = getProposal(params.slug);
+export async function generateMetadata({ params }) {
+  const p = await getProposalAsync(params.slug);
   return { title: p ? `ISW Proposal · ${p.client.name} · ${p.project.title}` : "Proposal", robots: { index: false } };
 }
 
-export default function ProposalPage({ params, searchParams }) {
-  const data = getProposal(params.slug);
+export default async function ProposalPage({ params, searchParams }) {
+  const data = await getProposalAsync(params.slug);
   if (!data) notFound();
   const isPreview = searchParams?.preview === "1" && Boolean(getCurrentSession());
   if (data.status === "draft" && !isPreview) notFound();

@@ -1,11 +1,12 @@
 import fs from "fs/promises";
 import path from "path";
-import { getProposal } from "@/lib/proposals";
+import { getProposalAsync } from "@/lib/proposals";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
 import { getWritableDataDir } from "@/lib/storage";
+import { isSupabaseConfigured, sbUpsert, sbUploadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -18,7 +19,7 @@ export async function POST(req) {
 
   const body = await req.json().catch(() => null);
   if (!body || !body.acceptance || !body.slug) return Response.json({ error: "bad request" }, { status: 400 });
-  const data = getProposal(body.slug);
+  const data = await getProposalAsync(body.slug);
   if (!data) return Response.json({ error: "unknown proposal" }, { status: 404 });
   const a = body.acceptance;
   if (!/^\+91[6-9]\d{9}$/.test(a.mobile || "") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email || "")) return Response.json({ error: "invalid contact" }, { status: 400 });
@@ -31,8 +32,32 @@ export async function POST(req) {
   try {
     const dir = getWritableDataDir("acceptances");
     await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, id + ".json"), JSON.stringify({ id, ref: data.ref, rev: data.rev, receivedAt: new Date().toISOString(), ...body, pdfBase64: undefined }, null, 1));
+    const accRecord = { id, ref: data.ref, rev: data.rev, receivedAt: new Date().toISOString(), ...body, pdfBase64: undefined };
+    await fs.writeFile(path.join(dir, id + ".json"), JSON.stringify(accRecord, null, 1));
     if (pdf) await fs.writeFile(path.join(dir, id + ".pdf"), pdf);
+
+    if (isSupabaseConfigured()) {
+      const pdfPath = pdf ? `acceptances/${id}.pdf` : null;
+      if (pdf) await sbUploadFile(pdfPath, pdf, "application/pdf");
+      await sbUpsert(
+        "isw_acceptances",
+        {
+          id,
+          slug: body.slug,
+          ref: data.ref,
+          rev: data.rev,
+          client_name: a.name,
+          client_email: a.email,
+          client_mobile: a.mobile,
+          works_total: body.totals?.works ?? null,
+          summary: body.summary || "",
+          pdf_path: pdfPath,
+          data: accRecord,
+          received_at: accRecord.receivedAt,
+        },
+        "id"
+      );
+    }
     result.saved = "ok";
   } catch (e) { result.saved = "failed: " + e.message; }
 
