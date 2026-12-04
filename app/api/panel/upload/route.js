@@ -3,6 +3,7 @@ import path from "path";
 import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
+import { getWritableDataDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -15,16 +16,17 @@ function classifyDocType(filename, mime) {
 }
 
 export async function POST(req) {
-  const session = getCurrentSession();
-  if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  try {
+    const session = getCurrentSession();
+    if (!session) return Response.json({ error: "Unauthorized — please sign in again." }, { status: 401 });
 
-  const form = await req.formData();
-  const files = form.getAll("files");
-  if (!files.length) return Response.json({ error: "No files uploaded" }, { status: 400 });
+    const form = await req.formData();
+    const files = form.getAll("files");
+    if (!files.length) return Response.json({ error: "No files uploaded" }, { status: 400 });
 
-  const batchId = form.get("batchId") || crypto.randomUUID().slice(0, 8);
-  const uploadDir = path.join(process.cwd(), "data", "uploads", String(batchId).replace(/[^a-zA-Z0-9_-]/g, ""));
-  await fs.mkdir(uploadDir, { recursive: true });
+    const batchId = form.get("batchId") || crypto.randomUUID().slice(0, 8);
+    const uploadDir = getWritableDataDir("uploads", String(batchId).replace(/[^a-zA-Z0-9_-]/g, ""));
+    await fs.mkdir(uploadDir, { recursive: true });
 
   const uploaded = [];
   for (const file of files) {
@@ -55,4 +57,8 @@ export async function POST(req) {
   });
 
   return Response.json({ ok: true, batchId, files: uploaded });
+  } catch (e) {
+    console.error("upload error:", e);
+    return Response.json({ error: e.message || "Upload failed" }, { status: 500 });
+  }
 }

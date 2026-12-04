@@ -5,6 +5,7 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { getClientIp } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
+import { getWritableDataDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -28,7 +29,7 @@ export async function POST(req) {
   const result = { id, saved: "skipped", email: "skipped", whatsapp: "skipped" };
 
   try {
-    const dir = path.join(process.cwd(), "data", "acceptances");
+    const dir = getWritableDataDir("acceptances");
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, id + ".json"), JSON.stringify({ id, ref: data.ref, rev: data.rev, receivedAt: new Date().toISOString(), ...body, pdfBase64: undefined }, null, 1));
     if (pdf) await fs.writeFile(path.join(dir, id + ".pdf"), pdf);

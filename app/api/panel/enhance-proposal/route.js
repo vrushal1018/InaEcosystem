@@ -5,6 +5,7 @@ import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { getProposal } from "@/lib/proposals";
 import { auditWorkbookMath, cleanText, enhanceBoqAndContent, normalizeUnit } from "@/lib/enhancer";
+import { getWritableDataDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -61,7 +62,7 @@ export async function POST(req) {
   const srcPrimary = data.sourceFiles?.primaryExcel;
   if (srcBatch && srcPrimary) {
     try {
-      const uploadDir = path.join(process.cwd(), "data", "uploads", String(srcBatch).replace(/[^a-zA-Z0-9_-]/g, ""));
+      const uploadDir = getWritableDataDir("uploads", String(srcBatch).replace(/[^a-zA-Z0-9_-]/g, ""));
       const primaryBuf = await fs.readFile(path.join(uploadDir, path.basename(srcPrimary)));
       const vendorWorkbooks = [];
       for (const v of data.sourceFiles?.vendorExcels || []) {
@@ -266,7 +267,7 @@ ${payload}`;
     lastEnhancedAt: new Date().toISOString(),
   };
 
-  const outPath = path.join(process.cwd(), "data", "proposals", `${slug}.json`);
+  const outPath = path.join(getWritableDataDir("proposals"), `${slug}.json`);
   await fs.writeFile(outPath, JSON.stringify(updated, null, 2), "utf8");
 
   appendAuditLog({

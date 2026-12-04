@@ -5,6 +5,7 @@ import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { getProposal } from "@/lib/proposals";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
+import { getWritableDataDir, getWritablePublicUploadDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -21,7 +22,7 @@ export async function POST(req) {
     if (!existing) return Response.json({ error: "Draft proposal not found" }, { status: 404 });
 
     const updated = { ...existing, status: "published", publishedAt: new Date().toISOString() };
-    await fs.writeFile(path.join(process.cwd(), "data", "proposals", `${existing.slug}.json`), JSON.stringify(updated, null, 2), "utf8");
+    await fs.writeFile(path.join(getWritableDataDir("proposals"), `${existing.slug}.json`), JSON.stringify(updated, null, 2), "utf8");
 
     const origin = req.headers.get("origin") || "";
     const clientUrl = `${origin}/p/${existing.slug}`;
@@ -92,11 +93,10 @@ export async function POST(req) {
   const tokenSuffix = crypto.randomBytes(3).toString("hex");
   const slug = `${baseSlug}-${tokenSuffix}`;
 
-  // Copy uploaded images & PDFs into public/uploads/<slug>/ so the client link can render them
-  const publicDir = path.join(process.cwd(), "public", "uploads", slug);
+  const { dir: publicDir, urlPrefix } = getWritablePublicUploadDir(slug);
   await fs.mkdir(publicDir, { recursive: true });
   const batchId = String(body.batchId || "").replace(/[^a-zA-Z0-9_-]/g, "");
-  const uploadDir = path.join(process.cwd(), "data", "uploads", batchId);
+  const uploadDir = getWritableDataDir("uploads", batchId);
 
   const views = [];
   const drawings = [];
@@ -107,7 +107,7 @@ export async function POST(req) {
     const dest = path.join(publicDir, path.basename(f.name));
     try {
       await fs.copyFile(src, dest);
-      const url = `/uploads/${slug}/${path.basename(f.name)}`;
+      const url = `${urlPrefix}/${path.basename(f.name)}`;
       if (f.docType === "image") {
         if (f.category === "2d-drawing") {
           drawings.push([url, url, f.room || f.description || f.originalName || "2D Plan", f.description || "Detail from the final plan"]);
@@ -209,7 +209,7 @@ export async function POST(req) {
     },
   };
 
-  const outPath = path.join(process.cwd(), "data", "proposals", `${slug}.json`);
+  const outPath = path.join(getWritableDataDir("proposals"), `${slug}.json`);
   await fs.writeFile(outPath, JSON.stringify(proposalJson, null, 2), "utf8");
 
   const origin = req.headers.get("origin") || "";

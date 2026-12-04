@@ -5,6 +5,7 @@ import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { getProposal } from "@/lib/proposals";
 import { auditWorkbookMath, enhanceBoqAndContent, parseBoqWorkbook } from "@/lib/enhancer";
+import { getWritableDataDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -48,7 +49,7 @@ export async function POST(req) {
   }
 
   const safeBatch = String(data.sourceFiles.batchId).replace(/[^a-zA-Z0-9_-]/g, "");
-  const uploadDir = path.join(process.cwd(), "data", "uploads", safeBatch);
+  const uploadDir = getWritableDataDir("uploads", safeBatch);
   const targetPath = path.join(uploadDir, filename);
 
   let buf;
@@ -108,7 +109,7 @@ export async function POST(req) {
     lastEnhancedAt: new Date().toISOString(),
   };
 
-  await fs.writeFile(path.join(process.cwd(), "data", "proposals", `${slug}.json`), JSON.stringify(updatedProposal, null, 2), "utf8");
+  await fs.writeFile(path.join(getWritableDataDir("proposals"), `${slug}.json`), JSON.stringify(updatedProposal, null, 2), "utf8");
 
   // Re-run individual sheet audits
   const sheetAudits = [];

@@ -14,6 +14,15 @@ function OutlookLogo({ size = 18 }) {
   );
 }
 
+async function safeJson(res, fallbackMsg) {
+  const txt = await res.text();
+  try {
+    return JSON.parse(txt);
+  } catch {
+    throw new Error(`${fallbackMsg} (HTTP ${res.status})`);
+  }
+}
+
 export default function ISWPanel({ user, existingProposals, integrations = {} }) {
   const [batchId, setBatchId] = useState("");
   const [files, setFiles] = useState([]);
@@ -66,7 +75,7 @@ export default function ISWPanel({ user, existingProposals, integrations = {} })
       });
 
       const res = await fetch("/api/panel/upload", { method: "POST", body: fd });
-      const json = await res.json();
+      const json = await safeJson(res, "Upload failed");
       if (!res.ok) throw new Error(json.error || "Upload failed");
 
       const taggedFiles = json.files.map((f, idx) => {
@@ -126,7 +135,7 @@ export default function ISWPanel({ user, existingProposals, integrations = {} })
           meta,
         }),
       });
-      const json = await res.json();
+      const json = await safeJson(res, "Enhancement failed");
       if (!res.ok) throw new Error(json.error || "Enhancement failed");
       setEnhanced(json);
       setPageSize(json.preferredPageSize || "A4");
@@ -175,7 +184,7 @@ export default function ISWPanel({ user, existingProposals, integrations = {} })
           notifyClient,
         }),
       });
-      const json = await res.json();
+      const json = await safeJson(res, "Publish failed");
       if (!res.ok) throw new Error(json.error || "Publish failed");
       setPublished(json);
     } catch (e) {

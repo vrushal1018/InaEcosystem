@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
 import { enhanceBoqAndContent } from "@/lib/enhancer";
+import { getWritableDataDir } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -15,7 +16,7 @@ export async function POST(req) {
   if (!body) return Response.json({ error: "Bad request" }, { status: 400 });
 
   const safeBatch = String(body.batchId || "").replace(/[^a-zA-Z0-9_-]/g, "");
-  const uploadDir = path.join(process.cwd(), "data", "uploads", safeBatch);
+  const uploadDir = getWritableDataDir("uploads", safeBatch);
   let workbookBuffer = null;
 
   if (safeBatch && body.excelFilename) {
