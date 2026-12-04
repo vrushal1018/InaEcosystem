@@ -113,10 +113,10 @@ export default function Quotation() {
             <tbody key={k} className={open[k] ? "open" : ""}>
               <tr className={"sec" + (st.sp[k] != null ? " yp-on" : "")} tabIndex={0} role="button" aria-expanded={!!open[k]} onClick={() => toggle(k)} onKeyDown={(e) => { if (e.target.tagName !== "INPUT" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(k); } }}>
                 <td colSpan={2}><span className="tg">{open[k] ? "–" : "+"}</span>{k}. {m.SECS[k]}{ns ? <span className="chip">{ns} suggestion{ns > 1 ? "s" : ""}</span> : null}</td>
-                <td className="r iw">{fmt(si)}</td>
+                <td className="r iw" data-l={`${primaryLabel} ₹`}>{fmt(si)}</td>
                 {vendors.map((v) => {
                   const sv = ids.reduce((a, i) => a + (v.amounts[i] || 0), 0);
-                  return <td key={v.name} className="r tn">{fmt(sv)}</td>;
+                  return <td key={v.name} className="r tn" data-l={`${v.name} ₹`}>{fmt(sv)}</td>;
                 })}
                 <td className={"yp sp" + (st.sp[k] != null ? " on" : "")}><MoneyInput value={st.sp[k]} onChange={(v) => setSectionPrice(k, v)} label={"Your price for " + m.SECS[k]} /></td>
               </tr>
@@ -183,8 +183,8 @@ export default function Quotation() {
         <tbody>
           <tr className="sec tot">
             <td colSpan={2}>Total, all items</td>
-            <td className="r iw">{fmt(m.ISWT)}</td>
-            {vendors.map((v) => <td key={v.name} className="r tn">{fmt(v.total)}</td>)}
+            <td className="r iw" data-l={`${primaryLabel} ₹`}>{fmt(m.ISWT)}</td>
+            {vendors.map((v) => <td key={v.name} className="r tn" data-l={`${v.name} ₹`}>{fmt(v.total)}</td>)}
             <td className="r yt"><b>{c.anyClient ? fmt(c.w) : ""}</b></td>
           </tr>
           {data.money.fee > 0 && (
