@@ -13,7 +13,16 @@ export default async function PanelPage() {
   const existingProposals = await Promise.all(
     slugs.map(async (slug) => {
       const p = await getProposalAsync(slug);
-      return { slug, ref: p?.ref, rev: p?.rev, client: p?.client?.name, title: p?.project?.title };
+      const pendingReworks = (p?.reworkHistory || []).filter((r) => r.status === "pending").length;
+      return {
+        slug,
+        ref: p?.ref,
+        rev: p?.rev,
+        client: p?.client?.name,
+        title: p?.project?.title,
+        pendingReworks,
+        totalReworks: (p?.reworkHistory || []).length,
+      };
     })
   );
 

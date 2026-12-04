@@ -22,6 +22,8 @@ export async function GET() {
         client: p?.client?.name,
         title: p?.project?.title,
         contractValue: p?.money?.contractValue,
+        reworkCount: (p?.reworkHistory || []).length,
+        pendingReworks: (p?.reworkHistory || []).filter((r) => r.status === "pending").length,
       };
     })
   );

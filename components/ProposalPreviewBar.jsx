@@ -3,7 +3,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-export default function ProposalPreviewBar({ slug, initialPageSize = "A4", initialStatus = "published", clientEmail = "" }) {
+export default function ProposalPreviewBar({
+  slug,
+  initialPageSize = "A4",
+  initialStatus = "published",
+  clientEmail = "",
+  rev = "1",
+  reworkHistory = [],
+  revisionHistory = [],
+}) {
   const router = useRouter();
   const [instruction, setInstruction] = useState("Fix grammar, spelling, and standardize formatting.");
   const [pageSize, setPageSize] = useState(initialPageSize);
@@ -14,6 +22,36 @@ export default function ProposalPreviewBar({ slug, initialPageSize = "A4", initi
   const [calcReport, setCalcReport] = useState(null);
   const [edits, setEdits] = useState({});
   const [copied, setCopied] = useState(false);
+  const [staffNote, setStaffNote] = useState("");
+  const pendingReworks = (reworkHistory || []).filter((r) => r.status === "pending");
+
+  async function issueRevision(reworkId, applyClientPrices = true) {
+    setPublishing(true);
+    setStatus("");
+    try {
+      const res = await fetch("/api/panel/rework-revision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug,
+          reworkId,
+          applyClientPrices,
+          staffNote: staffNote.trim(),
+          mode: "publish",
+          notifyClient: true,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || "Could not issue revision");
+      setPubStatus("published");
+      setStatus(`Issued Rev ${json.rev} (₹${Math.round(json.contractValue).toLocaleString("en-IN")}) & mailed client (${json.mailStatus}).`);
+      router.refresh();
+    } catch (e) {
+      setStatus("Error: " + e.message);
+    } finally {
+      setPublishing(false);
+    }
+  }
 
   async function publishToClient() {
     setPublishing(true);
@@ -125,8 +163,13 @@ export default function ProposalPreviewBar({ slug, initialPageSize = "A4", initi
       <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <span style={{ background: pubStatus === "draft" ? "#9a5b00" : "#176335", color: "#fff", padding: "3px 9px", borderRadius: 999, fontSize: 11, fontWeight: 600 }}>
-            {pubStatus === "draft" ? "DRAFT PREVIEW (NOT SENT)" : "PUBLISHED"}
+            {pubStatus === "draft" ? `DRAFT REV ${rev}` : `PUBLISHED REV ${rev}`}
           </span>
+          {pendingReworks.length > 0 && (
+            <span style={{ background: "#b91c1c", color: "#fff", padding: "3px 9px", borderRadius: 999, fontSize: 11, fontWeight: 600 }}>
+              {pendingReworks.length} REWORK REQUEST{pendingReworks.length > 1 ? "S" : ""}
+            </span>
+          )}
           <Link href="/panel" style={{ color: "#bfe2f7", fontSize: 13, textDecoration: "underline" }}>
             ← Back to ISW Panel
           </Link>
@@ -191,6 +234,47 @@ export default function ProposalPreviewBar({ slug, initialPageSize = "A4", initi
           </button>
         </div>
       </div>
+      {pendingReworks.length > 0 && (
+        <div className="wrap" style={{ marginTop: 8, background: "#1f1812", border: "1px solid #9a5b00", borderRadius: 8, padding: "10px 14px", fontSize: 12.5 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+            <div>
+              <strong style={{ color: "#fde047" }}>Client Rework Request ({pendingReworks[0].id} · Rev {pendingReworks[0].rev}):</strong>{" "}
+              {pendingReworks[0].note || "(No note)"}
+              {pendingReworks[0].clientWorksTotal != null && ` · Client Target: ₹${Math.round(pendingReworks[0].clientWorksTotal).toLocaleString("en-IN")}`}
+            </div>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+              <input
+                value={staffNote}
+                onChange={(e) => setStaffNote(e.target.value)}
+                placeholder="Reply note for client (optional)"
+                style={{ padding: "4px 8px", borderRadius: 4, border: "1px solid #555", background: "#111", color: "#fff", fontSize: 12 }}
+              />
+              <button
+                type="button"
+                disabled={publishing}
+                onClick={() => issueRevision(pendingReworks[0].id, true)}
+                style={{ background: "#2495D3", color: "#fff", border: "none", borderRadius: 4, padding: "5px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+              >
+                {publishing ? "Issuing..." : `Apply Client Prices & Send Rev ${Number(rev) + 1}`}
+              </button>
+              <button
+                type="button"
+                disabled={publishing}
+                onClick={() => issueRevision(pendingReworks[0].id, false)}
+                style={{ background: "#16a34a", color: "#fff", border: "none", borderRadius: 4, padding: "5px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+              >
+                Send Current Prices as Rev {Number(rev) + 1}
+              </button>
+            </div>
+          </div>
+          {pendingReworks[0].summary && (
+            <details style={{ marginTop: 6 }}>
+              <summary style={{ cursor: "pointer", color: "#bfe2f7" }}>View client&apos;s suggested changes</summary>
+              <pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", fontSize: 11.5, color: "#ddd", marginTop: 4 }}>{pendingReworks[0].summary}</pre>
+            </details>
+          )}
+        </div>
+      )}
       {busy && (
         <div className="wrap" style={{ marginTop: 8 }}>
           <div style={{ fontSize: 12, color: "#9ad6f7" }}>Processing &amp; enhancing document with AI…</div>

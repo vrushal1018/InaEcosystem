@@ -5,6 +5,7 @@ import { BrandSymbols } from "@/components/Brand";
 import Header from "@/components/Header";
 import QuoteProvider from "@/components/QuoteProvider";
 import Quotation, { Options, TotalBar } from "@/components/Quotation";
+import ReworkPanel from "@/components/ReworkPanel";
 import AcceptForm from "@/components/AcceptForm";
 import ProposalPreviewBar from "@/components/ProposalPreviewBar";
 import { About, Brief, Cover, Drawings, Footer, Journey, Statement, Team, Terms, Views } from "@/components/Sections";
@@ -31,6 +32,9 @@ export default async function ProposalPage({ params, searchParams }) {
           initialPageSize={data.pageSizePreference || "A4"}
           initialStatus={data.status || "published"}
           clientEmail={data.client?.email || ""}
+          rev={data.rev || "1"}
+          reworkHistory={data.reworkHistory || []}
+          revisionHistory={data.revisionHistory || []}
         />
       )}
       <BrandSymbols />
@@ -47,6 +51,7 @@ export default async function ProposalPage({ params, searchParams }) {
         <Quotation />
         <Options />
       </div>
+      <ReworkPanel />
       <Terms data={data} />
       <Journey data={data} />
       <AcceptForm />

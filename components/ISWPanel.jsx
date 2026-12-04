@@ -573,7 +573,19 @@ export default function ISWPanel({ user, existingProposals, integrations = {} })
               <tbody>
                 {existingProposals.map((p) => (
                   <tr key={p.slug}>
-                    <td>{p.ref} R{p.rev}</td>
+                    <td>
+                      {p.ref} R{p.rev}
+                      {p.pendingReworks > 0 && (
+                        <span className="isw-pill" style={{ marginLeft: 6, background: "#fdeceb", color: "#9b1c1c" }}>
+                          {p.pendingReworks} Rework
+                        </span>
+                      )}
+                      {p.pendingReworks === 0 && p.totalReworks > 0 && (
+                        <span className="isw-pill" style={{ marginLeft: 6 }}>
+                          {p.totalReworks} Revised
+                        </span>
+                      )}
+                    </td>
                     <td>{p.client}</td>
                     <td>{p.title}</td>
                     <td>

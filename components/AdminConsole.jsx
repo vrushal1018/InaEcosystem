@@ -161,7 +161,11 @@ export default function AdminConsole({ currentUser }) {
                   <tbody>
                     {data.proposals.map((p) => (
                       <tr key={p.slug}>
-                        <td>{p.ref} R{p.rev}</td>
+                        <td>
+                          {p.ref} R{p.rev}
+                          {p.pendingReworks > 0 && <span className="isw-pill" style={{ marginLeft: 6, background: "#fdeceb", color: "#9b1c1c" }}>{p.pendingReworks} Rework</span>}
+                          {p.pendingReworks === 0 && p.reworkCount > 0 && <span className="isw-pill" style={{ marginLeft: 6 }}>{p.reworkCount} Revised</span>}
+                        </td>
                         <td>{p.client}</td>
                         <td>{p.title}</td>
                         <td><Link href={`/p/${p.slug}`} target="_blank">Open client POV</Link></td>
