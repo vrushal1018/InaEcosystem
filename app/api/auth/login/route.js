@@ -7,7 +7,8 @@ import { sendMail, renderInaEmail } from "@/lib/mailer";
 export const runtime = "nodejs";
 
 export async function POST(req) {
-  const ip = getClientIp(req);
+  try {
+    const ip = getClientIp(req);
   const rl = checkRateLimit(`login:${ip}`, { max: 12, windowMs: 60_000 });
   if (!rl.ok) {
     return Response.json({ error: "Too many login attempts. Try again shortly." }, { status: 429 });
@@ -76,4 +77,8 @@ export async function POST(req) {
     devOtp: isDevFallback ? otp : undefined,
     expiresInSeconds: 300,
   });
+  } catch (e) {
+    console.error("login error:", e);
+    return Response.json({ error: e.message || "Internal login error" }, { status: 500 });
+  }
 }

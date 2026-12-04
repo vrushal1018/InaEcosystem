@@ -26,9 +26,16 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, mobile, uniqueId }),
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data = {};
+      try {
+        data = JSON.parse(text);
+      } catch {
+        setError(`Server error (HTTP ${res.status}). Check server logs or env configuration.`);
+        return;
+      }
       if (!res.ok) {
-        setError(data.error || "Login verification failed.");
+        setError(data.error || `Login verification failed (HTTP ${res.status}).`);
         return;
       }
       setChallengeId(data.challengeId);
