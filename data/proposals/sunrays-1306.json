@@ -1,0 +1,1614 @@
+{
+ "slug": "sunrays-1306",
+ "ref": "ISW/PR/26-27/001",
+ "rev": "3",
+ "date": "27 Nov 2026",
+ "validDays": 30,
+ "client": {
+  "name": "Santosh & Divya",
+  "defaultAddress": {
+   "flat": "1306",
+   "floor": "13",
+   "building": "Sunrays",
+   "location": "Rodas Enclave, Hiranandani Estate",
+   "landmark": "",
+   "details": "",
+   "city": "Thane",
+   "state": "Maharashtra",
+   "pin": ""
+  },
+  "mapCenter": {
+   "lat": 19.2605,
+   "lng": 72.9705,
+   "note": "Approximate centre of Hiranandani Estate, Thane; the client drags the pin to the building."
+  }
+ },
+ "project": {
+  "title": "1306 Sunrays.",
+  "site": "Rodas Enclave, Hiranandani Estate, Thane",
+  "role": "Design and Project Management Consultancy",
+  "carpetArea": "About 1,000 sq.ft",
+  "timeOnSite": "About 3 months",
+  "finalPlanRef": "ISW/SDS/26-27/007",
+  "finalPlanDate": "14 Nov 2026"
+ },
+ "money": {
+  "contractValue": 1900000,
+  "fee": 100000,
+  "tanishkaPrinted": 3525195,
+  "feeSchedule": [
+   [
+    50,
+    50000,
+    "Advance, on acceptance"
+   ],
+   [
+    25,
+    25000,
+    "At the end of the second month"
+   ],
+   [
+    25,
+    25000,
+    "At the end of the third month"
+   ]
+  ]
+ },
+ "sections": {
+  "A": "Demolition & dismantling",
+  "B": "Civil & plumbing works",
+  "C": "Removal, modification & refixing",
+  "D": "Bathroom fittings & accessories",
+  "E": "False ceiling & POP",
+  "F": "Carpentry",
+  "G": "Electrical",
+  "H": "Painting",
+  "I": "Packaging & cleaning"
+ },
+ "lineColumns": [
+  "section",
+  "item",
+  "location",
+  "unit",
+  "recQty",
+  "recRate",
+  "iswQty",
+  "iswRate",
+  "tanishkaQty",
+  "tanishkaRate"
+ ],
+ "lines": [
+  [
+   "A",
+   "AAC wall dismantling",
+   "Mom's room",
+   "sq.ft",
+   72,
+   65,
+   72,
+   75,
+   75,
+   65
+  ],
+  [
+   "A",
+   "AAC wall dismantling, second wall",
+   "Mom's room",
+   "sq.ft",
+   27,
+   65,
+   27,
+   75,
+   27,
+   65
+  ],
+  [
+   "A",
+   "AAC wall dismantling",
+   "Kids' room",
+   "sq.ft",
+   54,
+   65,
+   54,
+   75,
+   54,
+   65
+  ],
+  [
+   "A",
+   "AAC wall dismantling",
+   "Living",
+   "sq.ft",
+   18,
+   65,
+   18,
+   75,
+   20,
+   65
+  ],
+  [
+   "A",
+   "Wall tile removal",
+   "Common bath",
+   "sq.ft",
+   243,
+   55,
+   243,
+   100,
+   243,
+   55
+  ],
+  [
+   "A",
+   "Floor tile removal",
+   "Common bath",
+   "sq.ft",
+   40,
+   55,
+   40,
+   100,
+   40,
+   55
+  ],
+  [
+   "A",
+   "Wash-basin counter removal",
+   "Baths",
+   "nos",
+   2,
+   1000,
+   0,
+   0,
+   2,
+   2000
+  ],
+  [
+   "A",
+   "Debris carting",
+   "All",
+   "LS",
+   1,
+   15000,
+   1,
+   12500,
+   1,
+   35000
+  ],
+  [
+   "B",
+   "Waterproofing, 2 coats with ponding test",
+   "Common bath",
+   "sq.ft",
+   90,
+   150,
+   90,
+   200,
+   90,
+   150
+  ],
+  [
+   "B",
+   "Wall plaster with chicken mesh",
+   "All",
+   "sq.ft",
+   400,
+   75,
+   400,
+   160,
+   400,
+   70
+  ],
+  [
+   "B",
+   "Wall tiling, tile allowance ₹90/sq.ft",
+   "Common bath",
+   "sq.ft",
+   270,
+   270,
+   270,
+   300,
+   270,
+   270
+  ],
+  [
+   "B",
+   "Wall tiling",
+   "Living duct",
+   "sq.ft",
+   72,
+   200,
+   72,
+   200,
+   72,
+   270
+  ],
+  [
+   "B",
+   "Toilet PCC",
+   "Common bath",
+   "sq.ft",
+   45,
+   100,
+   0,
+   0,
+   120,
+   100
+  ],
+  [
+   "B",
+   "Anti-skid floor tiling, tile allowance ₹100/sq.ft",
+   "Common bath",
+   "sq.ft",
+   54,
+   260,
+   54,
+   300,
+   54,
+   260
+  ],
+  [
+   "B",
+   "Floor tiling",
+   "Living duct",
+   "sq.ft",
+   54,
+   200,
+   54,
+   200,
+   54,
+   260
+  ],
+  [
+   "B",
+   "Floor tiling, repeat line",
+   "Living duct",
+   "sq.ft",
+   0,
+   0,
+   0,
+   0,
+   120,
+   260
+  ],
+  [
+   "B",
+   "Double granite door frame",
+   "Utility",
+   "r.ft",
+   24,
+   530,
+   24,
+   650,
+   24,
+   530
+  ],
+  [
+   "B",
+   "Double granite door frame",
+   "S&D bath",
+   "r.ft",
+   24,
+   530,
+   24,
+   650,
+   24,
+   530
+  ],
+  [
+   "B",
+   "Double granite door frame",
+   "Common bath",
+   "r.ft",
+   24,
+   530,
+   24,
+   650,
+   24,
+   530
+  ],
+  [
+   "B",
+   "Double granite door frame",
+   "Kids' bath",
+   "r.ft",
+   24,
+   530,
+   24,
+   650,
+   24,
+   530
+  ],
+  [
+   "B",
+   "Granite counter",
+   "Common bath",
+   "sq.ft",
+   10,
+   1400,
+   10,
+   1250,
+   10,
+   2100
+  ],
+  [
+   "B",
+   "Granite counter",
+   "Kitchen utility",
+   "sq.ft",
+   10.5,
+   1400,
+   10.5,
+   1250,
+   10.5,
+   2100
+  ],
+  [
+   "B",
+   "Granite counter",
+   "S&D bath",
+   "sq.ft",
+   10,
+   1400,
+   10,
+   1250,
+   10,
+   2100
+  ],
+  [
+   "B",
+   "AAC masonry wall, 150 mm",
+   "All",
+   "sq.ft",
+   200,
+   150,
+   200,
+   250,
+   100,
+   135
+  ],
+  [
+   "B",
+   "Window shifting",
+   "Kids' room",
+   "sq.ft",
+   27,
+   325,
+   27,
+   300,
+   27,
+   350
+  ],
+  [
+   "B",
+   "Toilet plumbing removal",
+   "Baths",
+   "nos",
+   2,
+   2500,
+   0,
+   0,
+   2,
+   2500
+  ],
+  [
+   "B",
+   "Concealed plumbing, material",
+   "All",
+   "LS",
+   1,
+   50000,
+   1,
+   50000,
+   1,
+   25000
+  ],
+  [
+   "B",
+   "Plumbing labour",
+   "All",
+   "LS",
+   1,
+   45000,
+   1,
+   50000,
+   1,
+   50000
+  ],
+  [
+   "B",
+   "Marble mirror polishing",
+   "Living",
+   "sq.ft",
+   380,
+   70,
+   380,
+   150,
+   380,
+   60
+  ],
+  [
+   "B",
+   "Floor protection sheet",
+   "All",
+   "sq.ft",
+   1000,
+   12,
+   0,
+   0,
+   300,
+   35
+  ],
+  [
+   "C",
+   "Main door: remove, modify and refix",
+   "Living",
+   "sq.ft",
+   45,
+   850,
+   45,
+   1000,
+   45,
+   850
+  ],
+  [
+   "C",
+   "Utility door, refix",
+   "S&D room",
+   "sq.ft",
+   24,
+   450,
+   24,
+   800,
+   24,
+   450
+  ],
+  [
+   "C",
+   "Bathroom door, refix",
+   "S&D room",
+   "sq.ft",
+   24,
+   450,
+   24,
+   800,
+   24,
+   450
+  ],
+  [
+   "C",
+   "Room door, refix",
+   "Mom's room",
+   "sq.ft",
+   28,
+   450,
+   28,
+   800,
+   28,
+   450
+  ],
+  [
+   "C",
+   "Bathroom door, refix",
+   "Mom's room",
+   "sq.ft",
+   24,
+   450,
+   24,
+   800,
+   24,
+   450
+  ],
+  [
+   "C",
+   "Bathroom door, refix",
+   "Kids' room",
+   "sq.ft",
+   24,
+   450,
+   24,
+   800,
+   24,
+   450
+  ],
+  [
+   "C",
+   "Mandir removal",
+   "Kitchen",
+   "sq.ft",
+   21,
+   150,
+   21,
+   150,
+   21,
+   150
+  ],
+  [
+   "C",
+   "Wardrobe removal",
+   "S&D room",
+   "sq.ft",
+   81,
+   150,
+   81,
+   150,
+   81,
+   150
+  ],
+  [
+   "C",
+   "Wardrobe removal",
+   "Kids' room",
+   "sq.ft",
+   90,
+   150,
+   90,
+   150,
+   90,
+   150
+  ],
+  [
+   "C",
+   "Wardrobe removal",
+   "Mom's room",
+   "sq.ft",
+   90,
+   150,
+   90,
+   150,
+   90,
+   150
+  ],
+  [
+   "C",
+   "Privacy partition: modify and refix",
+   "Living",
+   "sq.ft",
+   27,
+   400,
+   27,
+   800,
+   27,
+   150
+  ],
+  [
+   "D",
+   "Wash basin, small",
+   "Common bath",
+   "nos",
+   1,
+   6000,
+   1,
+   8000,
+   1,
+   6000
+  ],
+  [
+   "D",
+   "Wash basin, large",
+   "S&D bath",
+   "nos",
+   1,
+   10000,
+   1,
+   15000,
+   1,
+   6000
+  ],
+  [
+   "D",
+   "Wall-hung WC with concealed cistern",
+   "All baths",
+   "nos",
+   3,
+   25000,
+   3,
+   30000,
+   3,
+   25000
+  ],
+  [
+   "D",
+   "Angle cocks",
+   "All",
+   "nos",
+   8,
+   1000,
+   8,
+   850,
+   8,
+   1600
+  ],
+  [
+   "D",
+   "Cockroach trap",
+   "Common bath",
+   "nos",
+   2,
+   2500,
+   2,
+   2500,
+   2,
+   2700
+  ],
+  [
+   "D",
+   "Glass shower partition, fixed panel",
+   "Common bath",
+   "nos",
+   1,
+   24000,
+   2,
+   24000,
+   2,
+   0
+  ],
+  [
+   "D",
+   "Basin mixer, hot and cold",
+   "Common bath",
+   "nos",
+   1,
+   6500,
+   1,
+   6500,
+   1,
+   7000
+  ],
+  [
+   "E",
+   "Gypsum false ceiling",
+   "Living",
+   "sq.ft",
+   320,
+   95,
+   320,
+   90,
+   320,
+   120
+  ],
+  [
+   "E",
+   "Light cove",
+   "Living",
+   "r.ft",
+   150,
+   60,
+   150,
+   50,
+   150,
+   100
+  ],
+  [
+   "E",
+   "Gypsum false ceiling",
+   "S&D room",
+   "sq.ft",
+   130,
+   95,
+   130,
+   90,
+   130,
+   120
+  ],
+  [
+   "E",
+   "Light cove",
+   "S&D room",
+   "r.ft",
+   60,
+   60,
+   60,
+   50,
+   60,
+   100
+  ],
+  [
+   "E",
+   "Gypsum false ceiling",
+   "Kids' room",
+   "sq.ft",
+   220,
+   95,
+   220,
+   90,
+   220,
+   120
+  ],
+  [
+   "E",
+   "Light cove",
+   "Kids' room",
+   "r.ft",
+   100,
+   60,
+   100,
+   50,
+   100,
+   100
+  ],
+  [
+   "E",
+   "Gypsum false ceiling",
+   "Mom's room",
+   "sq.ft",
+   130,
+   95,
+   130,
+   90,
+   130,
+   120
+  ],
+  [
+   "E",
+   "Light cove",
+   "Mom's room",
+   "r.ft",
+   60,
+   60,
+   60,
+   50,
+   60,
+   100
+  ],
+  [
+   "E",
+   "PVC ceiling",
+   "Passage",
+   "sq.ft",
+   60,
+   150,
+   60,
+   220,
+   60,
+   150
+  ],
+  [
+   "E",
+   "PVC ceiling",
+   "Common bath",
+   "sq.ft",
+   45,
+   150,
+   45,
+   220,
+   45,
+   150
+  ],
+  [
+   "E",
+   "PVC ceiling",
+   "S&D bath",
+   "sq.ft",
+   45,
+   150,
+   45,
+   220,
+   45,
+   150
+  ],
+  [
+   "E",
+   "PVC ceiling",
+   "Kids' bath",
+   "sq.ft",
+   45,
+   150,
+   45,
+   220,
+   45,
+   150
+  ],
+  [
+   "E",
+   "POP punning",
+   "All",
+   "sq.ft",
+   200,
+   55,
+   200,
+   65,
+   200,
+   55
+  ],
+  [
+   "F",
+   "Quick counter",
+   "Living",
+   "sq.ft",
+   27,
+   1600,
+   27,
+   1500,
+   27,
+   2300
+  ],
+  [
+   "F",
+   "TV unit",
+   "Living",
+   "sq.ft",
+   12,
+   1800,
+   12,
+   1500,
+   12,
+   3000
+  ],
+  [
+   "F",
+   "TV wall panelling",
+   "Living",
+   "sq.ft",
+   60,
+   550,
+   90,
+   500,
+   90,
+   1100
+  ],
+  [
+   "F",
+   "Dining wall panelling",
+   "Living",
+   "sq.ft",
+   60,
+   550,
+   120,
+   500,
+   120,
+   1100
+  ],
+  [
+   "F",
+   "Passage panelling",
+   "Living",
+   "sq.ft",
+   0,
+   0,
+   50,
+   500,
+   50,
+   1100
+  ],
+  [
+   "F",
+   "Duct storage",
+   "Living",
+   "sq.ft",
+   16,
+   900,
+   16,
+   800,
+   16,
+   1500
+  ],
+  [
+   "F",
+   "Invisible wall bed with mechanism",
+   "S&D room",
+   "nos",
+   1,
+   110000,
+   1,
+   100000,
+   1,
+   145000
+  ],
+  [
+   "F",
+   "Wall panelling",
+   "S&D room",
+   "sq.ft",
+   40,
+   550,
+   80,
+   500,
+   80,
+   1250
+  ],
+  [
+   "F",
+   "Full-height wardrobe with loft",
+   "S&D room",
+   "sq.ft",
+   60,
+   1800,
+   60,
+   500,
+   60,
+   2650
+  ],
+  [
+   "F",
+   "Study table",
+   "S&D room",
+   "nos",
+   1,
+   25000,
+   1,
+   20000,
+   1,
+   65000
+  ],
+  [
+   "F",
+   "Overhead storage",
+   "S&D room",
+   "sq.ft",
+   16,
+   1500,
+   16,
+   1500,
+   16,
+   2250
+  ],
+  [
+   "F",
+   "Chest of drawers",
+   "S&D room",
+   "sq.ft",
+   16,
+   2000,
+   16,
+   1800,
+   16,
+   4000
+  ],
+  [
+   "F",
+   "Multi-utility storage with lift-up table",
+   "Kids' room",
+   "sq.ft",
+   20,
+   1650,
+   20,
+   1650,
+   20,
+   2500
+  ],
+  [
+   "F",
+   "Full-height wardrobe with loft",
+   "Kids' room",
+   "sq.ft",
+   27,
+   1800,
+   27,
+   1800,
+   27,
+   2650
+  ],
+  [
+   "F",
+   "Full-height wardrobe with loft",
+   "Kids' room",
+   "sq.ft",
+   54,
+   1800,
+   54,
+   1800,
+   54,
+   2650
+  ],
+  [
+   "F",
+   "Lower double bed",
+   "Kids' room",
+   "sq.ft",
+   18,
+   1650,
+   18,
+   1650,
+   18,
+   1600
+  ],
+  [
+   "F",
+   "Bed platform with storage",
+   "Kids' room",
+   "sq.ft",
+   50,
+   1600,
+   50,
+   1650,
+   50,
+   1600
+  ],
+  [
+   "F",
+   "Slide",
+   "Kids' room",
+   "sq.ft",
+   14,
+   1250,
+   14,
+   1250,
+   14,
+   1500
+  ],
+  [
+   "F",
+   "Step boxes with drawers",
+   "Kids' room",
+   "sq.ft",
+   30,
+   1650,
+   30,
+   1500,
+   30,
+   2700
+  ],
+  [
+   "F",
+   "Single bed with storage",
+   "Mom's room",
+   "sq.ft",
+   18,
+   1600,
+   18,
+   1650,
+   18,
+   1600
+  ],
+  [
+   "F",
+   "Full-height wardrobe with loft",
+   "Mom's room",
+   "sq.ft",
+   60,
+   1800,
+   60,
+   1800,
+   60,
+   2650
+  ],
+  [
+   "F",
+   "Duct storage",
+   "Mom's room",
+   "sq.ft",
+   16,
+   900,
+   16,
+   800,
+   16,
+   1100
+  ],
+  [
+   "F",
+   "Storage unit",
+   "Mom's room",
+   "sq.ft",
+   16,
+   1800,
+   16,
+   1800,
+   16,
+   2100
+  ],
+  [
+   "F",
+   "Mandir unit",
+   "Mom's room",
+   "sq.ft",
+   21,
+   1900,
+   21,
+   1800,
+   21,
+   2500
+  ],
+  [
+   "F",
+   "Kitchen shutter replacement",
+   "Kitchen",
+   "sq.ft",
+   80,
+   650,
+   80,
+   850,
+   80,
+   650
+  ],
+  [
+   "F",
+   "AC piping panelling",
+   "All",
+   "sq.ft",
+   60,
+   850,
+   100,
+   850,
+   100,
+   900
+  ],
+  [
+   "F",
+   "Ceiling loft, location not stated",
+   "Not stated",
+   "sq.ft",
+   0,
+   0,
+   0,
+   0,
+   56,
+   1200
+  ],
+  [
+   "G",
+   "Electrical wiring and points",
+   "All",
+   "LS",
+   1,
+   125000,
+   1,
+   50000,
+   1,
+   250000
+  ],
+  [
+   "G",
+   "Light fittings, allowance",
+   "All",
+   "LS",
+   1,
+   75000,
+   1,
+   50000,
+   1,
+   150000
+  ],
+  [
+   "H",
+   "Ceiling paint, premium emulsion",
+   "All",
+   "sq.ft",
+   1100,
+   45,
+   1100,
+   45,
+   1100,
+   55
+  ],
+  [
+   "H",
+   "Wall paint, premium emulsion",
+   "All",
+   "sq.ft",
+   2750,
+   45,
+   2750,
+   45,
+   2750,
+   65
+  ],
+  [
+   "I",
+   "Packaging of furniture and site",
+   "All",
+   "LS",
+   1,
+   10000,
+   0,
+   0,
+   1,
+   15000
+  ],
+  [
+   "I",
+   "Deep cleaning at handover",
+   "All",
+   "LS",
+   1,
+   12000,
+   0,
+   0,
+   1,
+   20000
+  ]
+ ],
+ "lineNotes": {
+  "15": "Repeat of the line above in Tanishka's quote; not needed",
+  "65": "Not recommended: paint or texture in its place",
+  "87": "No location given; wardrobes already reach the ceiling"
+ },
+ "suggestions": [
+  {
+   "tier": "No visible difference",
+   "items": [
+    {
+     "id": "ac",
+     "title": "PVC casing for AC piping in place of ply panelling",
+     "note": "",
+     "effects": {
+      "86": 8000
+     }
+    },
+    {
+     "id": "lf",
+     "title": "Light fittings as a client-selected allowance",
+     "note": "You buy fittings at actual cost",
+     "effects": {
+      "89": 40000
+     }
+    },
+    {
+     "id": "wr",
+     "title": "Wardrobes with liner laminate inside, standard soft-close hardware",
+     "note": "₹1,650/sq.ft in place of ₹1,800",
+     "effects": {
+      "69": 99000,
+      "74": 44550,
+      "75": 89100,
+      "81": 99000
+     }
+    },
+    {
+     "id": "fc",
+     "title": "Bedroom ceilings as a perimeter band with cove",
+     "note": "The 6\" drop stays at the cove line",
+     "effects": {
+      "50": 6270,
+      "52": 10735,
+      "54": 6270
+     }
+    }
+   ]
+  },
+  {
+   "tier": "Visible trims",
+   "items": [
+    {
+     "id": "dn",
+     "title": "Dining wall in texture paint in place of panelling",
+     "note": "",
+     "effects": {
+      "64": 7200
+     }
+    },
+    {
+     "id": "sp",
+     "title": "Drop the S&D wall panelling",
+     "note": "The wall-bed unit forms the feature",
+     "effects": {
+      "68": 0
+     }
+    },
+    {
+     "id": "gl",
+     "title": "Shower curtain rail in the common bath",
+     "note": "Glass can follow later",
+     "effects": {
+      "46": 0
+     }
+    },
+    {
+     "id": "ks",
+     "title": "Defer the kitchen shutter replacement",
+     "note": "",
+     "effects": {
+      "85": 0
+     }
+    },
+    {
+     "id": "ms",
+     "title": "Defer Mom's room storage unit",
+     "note": "",
+     "effects": {
+      "83": 0
+     }
+    },
+    {
+     "id": "tv",
+     "title": "TV wall panelling reduced from 60 to 40 sq.ft",
+     "note": "",
+     "effects": {
+      "63": 22000
+     }
+    }
+   ]
+  },
+  {
+   "tier": "Changes to your brief",
+   "items": [
+    {
+     "id": "wb",
+     "title": "Bed with hydraulic storage in place of the wall bed",
+     "note": "Gives up the fold-away",
+     "effects": {
+      "67": 45000
+     }
+    },
+    {
+     "id": "kw",
+     "title": "Defer the kids' smaller wardrobe",
+     "note": "Use the multi-utility unit",
+     "effects": {
+      "74": 0
+     }
+    },
+    {
+     "id": "os",
+     "title": "Drop the overhead storage over the study",
+     "note": "",
+     "effects": {
+      "71": 0
+     }
+    },
+    {
+     "id": "el",
+     "title": "Reuse existing electrical points where the layout allows",
+     "note": "Electrical capped at ₹1,00,000",
+     "effects": {
+      "88": 100000
+     }
+    },
+    {
+     "id": "md",
+     "title": "Defer Mom's room duct storage",
+     "note": "",
+     "effects": {
+      "82": 0
+     }
+    },
+    {
+     "id": "mu",
+     "title": "Defer the kids' multi-utility storage",
+     "note": "",
+     "effects": {
+      "73": 0
+     }
+    },
+    {
+     "id": "cd",
+     "title": "Chest of drawers as loose furniture later",
+     "note": "",
+     "effects": {
+      "72": 0
+     }
+    },
+    {
+     "id": "pt",
+     "title": "Bedroom walls in a lower emulsion grade",
+     "note": "",
+     "effects": {
+      "91": 111150
+     }
+    }
+   ]
+  }
+ ],
+ "brief": [
+  [
+   "Height",
+   "About 9'-3\" floor to slab. False ceiling kept to a 6\" drop at most, with light coves."
+  ],
+  [
+   "Storage",
+   "Full-height wardrobes in every bedroom, with lofts up to the ceiling."
+  ],
+  [
+   "Doors",
+   "Sliding doors kept where the plan shows them, opening the same way."
+  ],
+  [
+   "Your bedroom",
+   "An invisible wall bed that folds away against the wall, freeing the floor by day."
+  ],
+  [
+   "Kids' room",
+   "Double bed below, single bunk above, a slide on one side and box-storage steps with drawers on the other."
+  ],
+  [
+   "Mom's room",
+   "A mandir unit, wardrobes, and a single bed with storage."
+  ]
+ ],
+ "drawings": [
+  [
+   "plan_s.jpg",
+   "plan.jpg",
+   "Final plan, whole flat",
+   "ISW/SDS/26-27/007"
+  ],
+  [
+   "p_living.jpg",
+   "p_living.jpg",
+   "Living room",
+   "Detail from the final plan"
+  ],
+  [
+   "p_dining.jpg",
+   "p_dining.jpg",
+   "Dining and entrance",
+   "Detail from the final plan"
+  ],
+  [
+   "p_sd.jpg",
+   "p_sd.jpg",
+   "S&D bedroom and bath",
+   "Detail from the final plan"
+  ],
+  [
+   "p_kids.jpg",
+   "p_kids.jpg",
+   "Kids' bedroom",
+   "Detail from the final plan"
+  ],
+  [
+   "p_mom.jpg",
+   "p_mom.jpg",
+   "Mom's bedroom and common bath",
+   "Detail from the final plan"
+  ]
+ ],
+ "views": [
+  [
+   "Whole flat",
+   "Overview"
+  ],
+  [
+   "Living",
+   "Towards the TV wall and dining"
+  ],
+  [
+   "Living",
+   "Towards the window"
+  ],
+  [
+   "Living",
+   "Dining from the entrance"
+  ],
+  [
+   "S&D bedroom",
+   "Wall bed closed"
+  ],
+  [
+   "S&D bedroom",
+   "Wall bed open"
+  ],
+  [
+   "S&D bedroom",
+   "Wardrobes and entry"
+  ],
+  [
+   "S&D bedroom",
+   "Study and window"
+  ],
+  [
+   "Kids' room",
+   "Bunk with slide and box steps"
+  ],
+  [
+   "Kids' room",
+   "From the window"
+  ],
+  [
+   "Kids' room",
+   "From the entry"
+  ],
+  [
+   "Mom's room",
+   "Towards window and mandir"
+  ],
+  [
+   "Mom's room",
+   "Mandir close-up"
+  ],
+  [
+   "Mom's room",
+   "Wardrobes and entry"
+  ]
+ ],
+ "team": [
+  [
+   "Interior designers",
+   "Plans, finishes and detailing"
+  ],
+  [
+   "3D artists",
+   "Views of your home before work begins"
+  ],
+  [
+   "Project coordinator",
+   "One contact from brief to handover"
+  ],
+  [
+   "Site supervisors",
+   "Quality and pace on site, every day"
+  ],
+  [
+   "Quantity surveyor",
+   "Measures quantities and certifies bills"
+  ],
+  [
+   "MEPF engineers",
+   "Installation and upkeep of services"
+  ]
+ ],
+ "lead": {
+  "name": "Jaisalil Shilewant",
+  "title": "Vice President, Design & Projects, and your point of contact. 22+ years in residential, hospitality and corporate interiors.",
+  "photo": "jai.jpg"
+ },
+ "journey": [
+  [
+   "Listen",
+   "Site visit and brief"
+  ],
+  [
+   "Plan",
+   "Layouts and budget. You are here"
+  ],
+  [
+   "Design",
+   "3D views, drawings, scope frozen"
+  ],
+  [
+   "Build",
+   "About 3 months on site"
+  ],
+  [
+   "Hand over",
+   "Snags closed, deep clean"
+  ],
+  [
+   "Care",
+   "Help after you move in"
+  ]
+ ],
+ "journeyNow": 1,
+ "terms": [
+  "Prices are valid for 30 days from the date of this proposal.",
+  "GST is charged extra at the rate applicable on the date of invoice.",
+  "Quantities are estimated from drawings; billing is on jointly measured quantities.",
+  "Work begins after the advance and signed drawings. Changes after sign-off are priced as variations and approved in writing before work.",
+  "Materials and makes follow the approved make list; equivalents only with your approval.",
+  "Society permissions, deposits and working-hour rules are arranged by the client; we follow them on site.",
+  "The site is handed over vacant, with water and power available.",
+  "Delays caused by scope changes, late payments or site access are added to the timeline.",
+  "This proposal supersedes all earlier estimates for this project."
+ ],
+ "contractorTerms": [
+  "Scope and value. Work as per approved drawings, quotation and make list, within the contract value of ₹19,00,000. GST extra, only against a valid GST invoice.",
+  "Fixed rates. Rates hold until completion. No extra item or change without written approval from you and us.",
+  "Materials. Samples and makes approved by us before ordering; rejected material removed at the contractor's cost.",
+  "Billing. On joint measurement only. Every bill is checked and certified by us before you pay.",
+  "Payments. 10% mobilisation advance, then stage bills (civil and plumbing, carpentry, finishing), with 5% retention held for 3 months after handover.",
+  "Timeline. About 3 months on site, with a weekly progress update. Delays caused by the contractor attract a deduction of 0.5% of the contract value per week, up to 5%.",
+  "Site conduct. Society rules and working hours followed; floors and fittings protected; debris cleared daily; safety gear on site.",
+  "People. Labour, insurance and statutory compliance are the contractor's responsibility. No subcontracting of a trade without our approval.",
+  "Handover. Snag-free, deep-cleaned handover. Workmanship defects reported in the first year are put right within 7 days."
+ ],
+ "warranty": {
+  "items": [
+   "Carpentry and modular units",
+   "False ceiling and POP work",
+   "Waterproofing and tiling",
+   "Electrical and plumbing installation"
+  ],
+  "text": "If there is a defect in workmanship, we put it right within a year of handover. Hardware, fittings and appliances carry their makers' warranties."
+ },
+ "included": [
+  "Design, working drawings and 3D views",
+  "Coordination of all agencies and regular site visits",
+  "Quality and progress checks, measurement and bill certification",
+  "Floor protection, debris removal and final deep cleaning"
+ ],
+ "excluded": [
+  "Loose furniture, curtains, appliances and décor",
+  "Light fittings beyond the stated allowance",
+  "Society deposits and permission charges",
+  "Structural changes and work outside the flat",
+  "GST"
+ ],
+ "company": {
+  "name": "Ina SpaceWorks",
+  "legal": "Ina TechFM Global Solution Pvt. Ltd.",
+  "whatsapp": "919156802555",
+  "phone": "+91 9156 802 555",
+  "email": "evolve@inaspaceworks.com",
+  "address": "1st Floor, C-Wing, MBC Park, G.B. Road, Kasarvadavli, Thane West 400 615",
+  "web": "https://www.inaspaceworks.com"
+ }
+}

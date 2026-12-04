@@ -1,0 +1,291 @@
+{
+  "slug": "demo-6eca58",
+  "ref": "ISW/PR/26-27/219",
+  "rev": "1",
+  "date": "02 Dec 2026",
+  "validDays": 30,
+  "pageSizePreference": "A4",
+  "primaryLabel": "ISW estimate",
+  "vendors": [],
+  "client": {
+    "name": "Demo",
+    "email": "",
+    "mobile": "",
+    "defaultAddress": {
+      "flat": "",
+      "floor": "",
+      "building": "Demo",
+      "location": "",
+      "landmark": "",
+      "details": "",
+      "city": "Thane",
+      "state": "Maharashtra",
+      "pin": ""
+    },
+    "mapCenter": {
+      "lat": 19.2605,
+      "lng": 72.9705,
+      "note": "Approximate centre of Hiranandani Estate, Thane; the client drags the pin to the building."
+    }
+  },
+  "project": {
+    "title": "Demo.",
+    "site": "Mumbai / Thane",
+    "role": "Design and Project Management Consultancy",
+    "carpetArea": "As per site plan",
+    "timeOnSite": "About 3 months",
+    "finalPlanRef": "ISW/SDS/26-27/NEW",
+    "finalPlanDate": "02 Dec 2026"
+  },
+  "money": {
+    "contractValue": 1500000,
+    "fee": 100000,
+    "feeSchedule": [
+      [
+        50,
+        50000,
+        "Advance, on acceptance"
+      ],
+      [
+        25,
+        25000,
+        "At the end of the second month"
+      ],
+      [
+        25,
+        25000,
+        "At the end of the third month"
+      ]
+    ]
+  },
+  "sections": {
+    "A": "General Works"
+  },
+  "lineColumns": [
+    "section",
+    "item",
+    "location",
+    "unit",
+    "recQty",
+    "recRate",
+    "iswQty",
+    "iswRate",
+    "tanishkaQty",
+    "tanishkaRate"
+  ],
+  "lines": [],
+  "suggestions": [],
+  "lineNotes": {},
+  "brief": [
+    [
+      "Height",
+      "About 9'-3\" floor to slab. False ceiling kept to a 6\" drop at most, with light coves."
+    ],
+    [
+      "Storage",
+      "Full-height wardrobes in every bedroom, with lofts up to the ceiling."
+    ],
+    [
+      "Doors",
+      "Sliding doors kept where the plan shows them, opening the same way."
+    ],
+    [
+      "Your bedroom",
+      "An invisible wall bed that folds away against the wall, freeing the floor by day."
+    ],
+    [
+      "Kids' room",
+      "Double bed below, single bunk above, a slide on one side and box-storage steps with drawers on the other."
+    ],
+    [
+      "Mom's room",
+      "A mandir unit, wardrobes, and a single bed with storage."
+    ]
+  ],
+  "drawings": [
+    [
+      "plan_s.jpg",
+      "plan.jpg",
+      "Final plan, whole flat",
+      "ISW/SDS/26-27/007"
+    ],
+    [
+      "p_living.jpg",
+      "p_living.jpg",
+      "Living room",
+      "Detail from the final plan"
+    ],
+    [
+      "p_dining.jpg",
+      "p_dining.jpg",
+      "Dining and entrance",
+      "Detail from the final plan"
+    ],
+    [
+      "p_sd.jpg",
+      "p_sd.jpg",
+      "S&D bedroom and bath",
+      "Detail from the final plan"
+    ],
+    [
+      "p_kids.jpg",
+      "p_kids.jpg",
+      "Kids' bedroom",
+      "Detail from the final plan"
+    ],
+    [
+      "p_mom.jpg",
+      "p_mom.jpg",
+      "Mom's bedroom and common bath",
+      "Detail from the final plan"
+    ]
+  ],
+  "views": [
+    [
+      "Whole flat",
+      "Towards window · Overview",
+      "/uploads/demo-6eca58/demo3d_overview.jpg"
+    ],
+    [
+      "Zone 1 (Top-Left)",
+      "From door to room · Zone 1 (Top-Left) detail",
+      "/uploads/demo-6eca58/demo3d_cut1.jpg"
+    ],
+    [
+      "Zone 2 (Top-Right)",
+      "Zone 2 (Top-Right) detail",
+      "/uploads/demo-6eca58/demo3d_cut2.jpg"
+    ],
+    [
+      "Zone 3 (Center)",
+      "Zone 3 (Center) detail",
+      "/uploads/demo-6eca58/demo3d_cut3.jpg"
+    ],
+    [
+      "Zone 4 (Bottom-Left)",
+      "Zone 4 (Bottom-Left) detail",
+      "/uploads/demo-6eca58/demo3d_cut4.jpg"
+    ],
+    [
+      "Zone 5 (Bottom-Right)",
+      "Zone 5 (Bottom-Right) detail",
+      "/uploads/demo-6eca58/demo3d_cut5.jpg"
+    ]
+  ],
+  "terms": [
+    "Prices are valid for 30 days from the date of this proposal.",
+    "GST is charged extra at the rate applicable on the date of invoice.",
+    "Quantities are estimated from drawings; billing is on jointly measured quantities.",
+    "Work begins after the advance and signed drawings. Changes after sign-off are priced as variations and approved in writing before work.",
+    "Materials and makes follow the approved make list; equivalents only with your approval.",
+    "Society permissions, deposits and working-hour rules are arranged by the client; we follow them on site.",
+    "The site is handed over vacant, with water and power available.",
+    "Delays caused by scope changes, late payments or site access are added to the timeline.",
+    "This proposal supersedes all earlier estimates for this project."
+  ],
+  "warranty": {
+    "items": [
+      "Carpentry and modular units",
+      "False ceiling and POP work",
+      "Waterproofing and tiling",
+      "Electrical and plumbing installation"
+    ],
+    "text": "If there is a defect in workmanship, we put it right within a year of handover. Hardware, fittings and appliances carry their makers' warranties."
+  },
+  "contractorTerms": [
+    "Scope and value. Work as per approved drawings, quotation and make list, within the contract value of ₹19,00,000. GST extra, only against a valid GST invoice.",
+    "Fixed rates. Rates hold until completion. No extra item or change without written approval from you and us.",
+    "Materials. Samples and makes approved by us before ordering; rejected material removed at the contractor's cost.",
+    "Billing. On joint measurement only. Every bill is checked and certified by us before you pay.",
+    "Payments. 10% mobilisation advance, then stage bills (civil and plumbing, carpentry, finishing), with 5% retention held for 3 months after handover.",
+    "Timeline. About 3 months on site, with a weekly progress update. Delays caused by the contractor attract a deduction of 0.5% of the contract value per week, up to 5%.",
+    "Site conduct. Society rules and working hours followed; floors and fittings protected; debris cleared daily; safety gear on site.",
+    "People. Labour, insurance and statutory compliance are the contractor's responsibility. No subcontracting of a trade without our approval.",
+    "Handover. Snag-free, deep-cleaned handover. Workmanship defects reported in the first year are put right within 7 days."
+  ],
+  "included": [
+    "Design, working drawings and 3D views",
+    "Coordination of all agencies and regular site visits",
+    "Quality and progress checks, measurement and bill certification",
+    "Floor protection, debris removal and final deep cleaning"
+  ],
+  "excluded": [
+    "Loose furniture, curtains, appliances and décor",
+    "Light fittings beyond the stated allowance",
+    "Society deposits and permission charges",
+    "Structural changes and work outside the flat",
+    "GST"
+  ],
+  "journey": [
+    [
+      "Listen",
+      "Site visit and brief"
+    ],
+    [
+      "Plan",
+      "Layouts and budget. You are here"
+    ],
+    [
+      "Design",
+      "3D views, drawings, scope frozen"
+    ],
+    [
+      "Build",
+      "About 3 months on site"
+    ],
+    [
+      "Hand over",
+      "Snags closed, deep clean"
+    ],
+    [
+      "Care",
+      "Help after you move in"
+    ]
+  ],
+  "journeyNow": 1,
+  "team": [
+    [
+      "Interior designers",
+      "Plans, finishes and detailing"
+    ],
+    [
+      "3D artists",
+      "Views of your home before work begins"
+    ],
+    [
+      "Project coordinator",
+      "One contact from brief to handover"
+    ],
+    [
+      "Site supervisors",
+      "Quality and pace on site, every day"
+    ],
+    [
+      "Quantity surveyor",
+      "Measures quantities and certifies bills"
+    ],
+    [
+      "MEPF engineers",
+      "Installation and upkeep of services"
+    ]
+  ],
+  "company": {
+    "name": "Ina SpaceWorks",
+    "legal": "Ina TechFM Global Solution Pvt. Ltd.",
+    "whatsapp": "919156802555",
+    "phone": "+91 9156 802 555",
+    "email": "evolve@inaspaceworks.com",
+    "address": "1st Floor, C-Wing, MBC Park, G.B. Road, Kasarvadavli, Thane West 400 615",
+    "web": "https://www.inaspaceworks.com"
+  },
+  "lead": {
+    "name": "Jaisalil Shilewant",
+    "title": "Vice President, Design & Projects, and your point of contact. 22+ years in residential, hospitality and corporate interiors.",
+    "photo": "jai.jpg"
+  },
+  "createdBy": {
+    "uniqueId": "ISW-ADM-001",
+    "name": "Jai Salil",
+    "createdAt": "2026-12-02T06:23:26.451Z"
+  }
+}

@@ -1,0 +1,1815 @@
+{
+  "slug": "demo-fc015f",
+  "ref": "ISW/PR/26-27/350",
+  "rev": "1",
+  "date": "02 Dec 2026",
+  "validDays": 30,
+  "pageSizePreference": "A3",
+  "primaryLabel": "ISW estimate",
+  "vendors": [
+    {
+      "name": "Tanishka Interior - Estimate For 1306 Sunrays (1)",
+      "amounts": [
+        4125,
+        4125,
+        2970,
+        1100,
+        13365,
+        2200,
+        35000,
+        9900,
+        28000,
+        62100,
+        16560,
+        11880,
+        11880,
+        12000,
+        12000,
+        12000,
+        12000,
+        17000,
+        17850,
+        17000,
+        22000,
+        6750,
+        50000,
+        100000,
+        22800,
+        29250,
+        8400,
+        8400,
+        9800,
+        8400,
+        8400,
+        3150,
+        8100,
+        9000,
+        9000,
+        2700,
+        6000,
+        8000,
+        75000,
+        12000,
+        5400,
+        0,
+        7000,
+        25600,
+        12000,
+        13000,
+        4800,
+        22000,
+        8000,
+        22000,
+        8000,
+        0,
+        6750,
+        6750,
+        6750,
+        11000,
+        48600,
+        30000,
+        67500,
+        90000,
+        37500,
+        12800,
+        0,
+        60000,
+        108000,
+        25000,
+        26400,
+        26400,
+        0,
+        0,
+        0,
+        28800,
+        80000,
+        21000,
+        81000,
+        0,
+        108000,
+        12800,
+        28800,
+        52500,
+        52000,
+        0,
+        0,
+        0,
+        44000,
+        137500,
+        0
+      ],
+      "rates": [
+        [
+          75,
+          55
+        ],
+        [
+          75,
+          55
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          20,
+          55
+        ],
+        [
+          243,
+          55
+        ],
+        [
+          40,
+          55
+        ],
+        [
+          1,
+          35000
+        ],
+        [
+          90,
+          110
+        ],
+        [
+          400,
+          70
+        ],
+        [
+          270,
+          230
+        ],
+        [
+          72,
+          230
+        ],
+        [
+          54,
+          220
+        ],
+        [
+          54,
+          220
+        ],
+        [
+          24,
+          500
+        ],
+        [
+          24,
+          500
+        ],
+        [
+          24,
+          500
+        ],
+        [
+          24,
+          500
+        ],
+        [
+          10,
+          1700
+        ],
+        [
+          10.5,
+          1700
+        ],
+        [
+          10,
+          1700
+        ],
+        [
+          200,
+          110
+        ],
+        [
+          27,
+          250
+        ],
+        [
+          2,
+          25000
+        ],
+        [
+          2,
+          50000
+        ],
+        [
+          380,
+          60
+        ],
+        [
+          45,
+          650
+        ],
+        [
+          24,
+          350
+        ],
+        [
+          24,
+          350
+        ],
+        [
+          28,
+          350
+        ],
+        [
+          24,
+          350
+        ],
+        [
+          24,
+          350
+        ],
+        [
+          21,
+          150
+        ],
+        [
+          81,
+          100
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          27,
+          100
+        ],
+        [
+          1,
+          6000
+        ],
+        [
+          1,
+          8000
+        ],
+        [
+          3,
+          25000
+        ],
+        [
+          8,
+          1500
+        ],
+        [
+          2,
+          2700
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          7000
+        ],
+        [
+          320,
+          80
+        ],
+        [
+          150,
+          80
+        ],
+        [
+          130,
+          100
+        ],
+        [
+          60,
+          80
+        ],
+        [
+          220,
+          100
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          220,
+          100
+        ],
+        [
+          100,
+          80
+        ],
+        [
+          60,
+          0
+        ],
+        [
+          45,
+          150
+        ],
+        [
+          45,
+          150
+        ],
+        [
+          45,
+          150
+        ],
+        [
+          200,
+          55
+        ],
+        [
+          27,
+          1800
+        ],
+        [
+          12,
+          2500
+        ],
+        [
+          90,
+          750
+        ],
+        [
+          120,
+          750
+        ],
+        [
+          50,
+          750
+        ],
+        [
+          16,
+          800
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          80,
+          750
+        ],
+        [
+          60,
+          1800
+        ],
+        [
+          1,
+          25000
+        ],
+        [
+          16,
+          1650
+        ],
+        [
+          16,
+          1650
+        ],
+        [
+          20,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          18,
+          1600
+        ],
+        [
+          50,
+          1600
+        ],
+        [
+          14,
+          1500
+        ],
+        [
+          30,
+          2700
+        ],
+        [
+          18,
+          0
+        ],
+        [
+          60,
+          1800
+        ],
+        [
+          16,
+          800
+        ],
+        [
+          16,
+          1800
+        ],
+        [
+          21,
+          2500
+        ],
+        [
+          80,
+          650
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1100,
+          40
+        ],
+        [
+          2750,
+          50
+        ],
+        [
+          1000,
+          0
+        ]
+      ],
+      "total": 2047855
+    }
+  ],
+  "client": {
+    "name": "Demo",
+    "email": "",
+    "mobile": "",
+    "defaultAddress": {
+      "flat": "",
+      "floor": "",
+      "building": "Demo",
+      "location": "1306, Sunrays, Rodas Enclave, Hiranandani Estate, Thane",
+      "landmark": "",
+      "details": "",
+      "city": "Thane",
+      "state": "Maharashtra",
+      "pin": ""
+    },
+    "mapCenter": {
+      "lat": 19.2605,
+      "lng": 72.9705,
+      "note": "Approximate centre of Hiranandani Estate, Thane; the client drags the pin to the building."
+    }
+  },
+  "project": {
+    "title": "Demo.",
+    "site": "1306, Sunrays, Rodas Enclave, Hiranandani Estate, Thane",
+    "role": "Design and Project Management Consultancy",
+    "carpetArea": "As per site plan",
+    "timeOnSite": "About 3 months",
+    "finalPlanRef": "ISW/SDS/26-27/NEW",
+    "finalPlanDate": "02 Dec 2026"
+  },
+  "money": {
+    "contractValue": 2698400,
+    "fee": 0,
+    "feeSchedule": [
+      [
+        50,
+        0,
+        "Advance, on acceptance"
+      ],
+      [
+        25,
+        0,
+        "At the end of the second month"
+      ],
+      [
+        25,
+        0,
+        "At the end of the third month"
+      ]
+    ]
+  },
+  "sections": {
+    "A": "Demolition",
+    "B": "Civil Works",
+    "C": "Removal, Modification & Refixing",
+    "D": "Bathroom Ceramics, Fittings & Accessories",
+    "E": "Gypsum & POP Works",
+    "F": "Carpentry Works",
+    "G": "Electrical Works",
+    "H": "Painting",
+    "I": "Professional Fees"
+  },
+  "lineColumns": [
+    "section",
+    "item",
+    "location",
+    "unit",
+    "recQty",
+    "recRate",
+    "iswQty",
+    "iswRate",
+    "tanishkaQty",
+    "tanishkaRate"
+  ],
+  "lines": [
+    [
+      "A",
+      "AAC Block Wall — Careful dismantling of existing AAC block masonry wall including plaster, without damage to adjoining structure and services; debris stacked at site.",
+      "Mom's Room",
+      "sq.ft",
+      72,
+      75,
+      72,
+      75,
+      0,
+      0
+    ],
+    [
+      "A",
+      "AAC Block Wall — Careful dismantling of existing AAC block masonry wall including plaster, without damage to adjoining structure and services; debris stacked at site.",
+      "Mom's Room",
+      "sq.ft",
+      27,
+      75,
+      27,
+      75,
+      0,
+      0
+    ],
+    [
+      "A",
+      "AAC Block Wall — Careful dismantling of existing AAC block masonry wall including plaster, without damage to adjoining structure and services; debris stacked at site.",
+      "Kids' Room",
+      "sq.ft",
+      54,
+      75,
+      54,
+      75,
+      0,
+      0
+    ],
+    [
+      "A",
+      "AAC Block Wall — Careful dismantling of existing AAC block masonry wall including plaster, without damage to adjoining structure and services; debris stacked at site.",
+      "Living",
+      "sq.ft",
+      18,
+      75,
+      18,
+      75,
+      0,
+      0
+    ],
+    [
+      "A",
+      "Wall Tiling — Removal of existing wall tiles with bedding mortar down to the base plaster or masonry.",
+      "Common Bath",
+      "sq.ft",
+      243,
+      100,
+      243,
+      100,
+      0,
+      0
+    ],
+    [
+      "A",
+      "Floor Tiling — Removal of existing floor tiles with bedding mortar down to the structural slab.",
+      "Common Bath",
+      "sq.ft",
+      40,
+      100,
+      40,
+      100,
+      0,
+      0
+    ],
+    [
+      "A",
+      "Carting - Tempo Load — Bagging, loading and carting away of all demolition debris from site in tempo loads to an authorised dumping point, as per society norms.",
+      "All",
+      "L.S.",
+      1,
+      12500,
+      1,
+      12500,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Waterproofing — Waterproofing treatment to floor and walls with polymer-modified cementitious coating in two coats, including coving at junctions, protective screed and ponding test.",
+      "Common Bath",
+      "sq.ft",
+      90,
+      200,
+      90,
+      200,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Wall Plastering — Cement-sand plaster to new and disturbed wall surfaces in true line and plumb, including chicken mesh at junctions of old and new masonry, and curing.",
+      "All",
+      "sq.ft",
+      400,
+      160,
+      400,
+      160,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Wall Tiling — Wall tiling with tiles of approved selection, fixed with tile adhesive on prepared surface, including grouting of joints and corner trims.",
+      "Common Bath",
+      "sq.ft",
+      270,
+      300,
+      270,
+      300,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Wall Tiling — Wall tiling with tiles of approved selection, fixed with tile adhesive on prepared surface, including grouting of joints.",
+      "Living - Duct",
+      "sq.ft",
+      72,
+      200,
+      72,
+      200,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Floor Tiling — Floor tiling with anti-skid tiles of approved selection, laid to slope on cement mortar bed or adhesive, including grouting of joints.",
+      "Common",
+      "sq.ft",
+      54,
+      300,
+      54,
+      300,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Floor Tiling — Floor tiling with tiles of approved selection, laid on cement mortar bed or adhesive, including grouting of joints.",
+      "Living - Duct",
+      "sq.ft",
+      54,
+      200,
+      54,
+      200,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Double Granite Frame — Double-patti granite door frame in polished granite of approved shade with polished edges, fixed on three sides of the door opening.",
+      "Utility",
+      "r.ft",
+      24,
+      650,
+      24,
+      650,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Double Granite Frame — Double-patti granite door frame in polished granite of approved shade with polished edges, fixed on three sides of the door opening.",
+      "S&D Bath",
+      "r.ft",
+      24,
+      650,
+      24,
+      650,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Double Granite Frame — Double-patti granite door frame in polished granite of approved shade with polished edges, fixed on three sides of the door opening.",
+      "Common Bath",
+      "r.ft",
+      24,
+      650,
+      24,
+      650,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Double Granite Frame — Double-patti granite door frame in polished granite of approved shade with polished edges, fixed on three sides of the door opening.",
+      "Kids' Bath",
+      "r.ft",
+      24,
+      650,
+      24,
+      650,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Granite Platform — Polished granite counter of approved shade on suitable support, including edge polishing, front fascia and cut-outs for basin or sink as required.",
+      "Common Bath",
+      "sq.ft",
+      10,
+      1250,
+      10,
+      1250,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Granite Platform — Polished granite counter of approved shade on suitable support, including edge polishing, front fascia and cut-outs for basin or sink as required.",
+      "Kitchen Utility",
+      "sq.ft",
+      10.5,
+      1250,
+      10.5,
+      1250,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Granite Platform — Polished granite counter of approved shade on suitable support, including edge polishing, front fascia and cut-outs for basin or sink as required.",
+      "S&D Bath",
+      "sq.ft",
+      10,
+      1250,
+      10,
+      1250,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Masonry Wall (AAC Blocks - 150 mm) — 150 mm thick AAC block masonry wall in jointing mortar, including lintel or bond band where required.",
+      "All",
+      "sq.ft",
+      200,
+      250,
+      200,
+      250,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Window Shifting — Removal of existing window and refixing at the revised position, including making good and finishing of the opening, sill and jambs.",
+      "Kids' Room",
+      "sq.ft",
+      27,
+      300,
+      27,
+      300,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Internal Plumbing - Material — Supply of concealed plumbing materials: hot and cold water lines, drainage lines, fittings, valves and sundries for all bathrooms, kitchen and utility.",
+      "All",
+      "L.S.",
+      1,
+      50000,
+      1,
+      50000,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Plumbing Labour — Labour for laying, testing and commissioning of concealed plumbing lines, and for fixing of all sanitaryware and fittings.",
+      "All",
+      "L.S.",
+      1,
+      50000,
+      1,
+      50000,
+      0,
+      0
+    ],
+    [
+      "B",
+      "Mirror Polishing - Living Room Marble — Labour for filling gaps and veins with TMax and polishing the existing imported marble from Nos. 4-7 stone and final with shiner.",
+      "Living",
+      "380",
+      380,
+      150,
+      380,
+      150,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Main Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "Living",
+      "sq.ft",
+      45,
+      1000,
+      45,
+      1000,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Utility Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "S&D Room",
+      "sq.ft",
+      24,
+      800,
+      24,
+      800,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Bathroom Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "S&D Room",
+      "sq.ft",
+      24,
+      800,
+      24,
+      800,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Main Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "Mom's Room",
+      "sq.ft",
+      28,
+      800,
+      28,
+      800,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Bathroom Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "Mom's Room",
+      "sq.ft",
+      24,
+      800,
+      24,
+      800,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Bathroom Door - Using Existing — Careful removal of existing door shutter and frame, modification to suit the revised opening and design, refinishing and refixing complete with hardware. Existing door reused.",
+      "Kids' Room",
+      "sq.ft",
+      24,
+      800,
+      24,
+      800,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Mandir - Removal — Careful dismantling of existing unit and removal from the room, with stacking at site or disposal as directed.",
+      "Kitchen",
+      "sq.ft",
+      21,
+      150,
+      21,
+      150,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Wardrobe - Removal — Careful dismantling of existing unit and removal from the room, with stacking at site or disposal as directed.",
+      "S&D Room",
+      "sq.ft",
+      81,
+      150,
+      81,
+      150,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Wardrobe - Removal — Careful dismantling of existing unit and removal from the room, with stacking at site or disposal as directed.",
+      "Kids' Room",
+      "sq.ft",
+      90,
+      150,
+      90,
+      150,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Wardrobe - Removal — Careful dismantling of existing unit and removal from the room, with stacking at site or disposal as directed.",
+      "Mom's Room",
+      "sq.ft",
+      90,
+      150,
+      90,
+      150,
+      0,
+      0
+    ],
+    [
+      "C",
+      "Privacy Partition - Using Existing — Careful removal of existing privacy partition, modification to suit the new layout, refinishing and refixing. Existing partition reused.",
+      "Living",
+      "sq.ft",
+      27,
+      800,
+      27,
+      800,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Basin - Small — Ceramic wash basin of approved make and model, complete with waste coupling and bottle trap.",
+      "Common Bath",
+      "nos",
+      1,
+      8000,
+      1,
+      8000,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Basin - Large — Ceramic wash basin of approved make and model, complete with waste coupling and bottle trap.",
+      "S&D Bath",
+      "nos",
+      1,
+      15000,
+      1,
+      15000,
+      0,
+      0
+    ],
+    [
+      "D",
+      "WC with Cistern & Frame - Wall Hung — Wall-hung WC of approved make with concealed cistern, support frame, flush plate and soft-close seat cover.",
+      "All",
+      "nos",
+      3,
+      30000,
+      3,
+      30000,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Angle Cocks — Chrome-plated brass angle cock of approved make, with wall flange.",
+      "All",
+      "nos",
+      8,
+      850,
+      8,
+      850,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Cockroach Trap — Stainless-steel anti-cockroach floor drain trap with removable grating.",
+      "Common Bath",
+      "nos",
+      2,
+      2500,
+      2,
+      2500,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Glass Panel - Approx. & Optional — Fixed toughened-glass shower partition with stainless-steel fittings. Approximate and optional; to be confirmed on final design.",
+      "Common Bath",
+      "nos",
+      2,
+      24000,
+      2,
+      24000,
+      0,
+      0
+    ],
+    [
+      "D",
+      "Basin Faucet - Hot & Cold — Single-lever hot and cold basin mixer of approved make, with connection hoses.",
+      "Common Bath",
+      "nos",
+      1,
+      6500,
+      1,
+      6500,
+      0,
+      0
+    ],
+    [
+      "E",
+      "False Ceiling — Gypsum board false ceiling on GI framework suspended from the slab, joints taped and finished, ready to receive paint.",
+      "Living",
+      "sq.ft",
+      320,
+      90,
+      320,
+      90,
+      0,
+      0
+    ],
+    [
+      "E",
+      "Cove — Light cove formed along the false ceiling profile for concealed LED strip lighting (light fittings measured separately).",
+      "Living",
+      "r.ft",
+      150,
+      50,
+      150,
+      50,
+      0,
+      0
+    ],
+    [
+      "E",
+      "False Ceiling — Gypsum board false ceiling on GI framework suspended from the slab, joints taped and finished, ready to receive paint.",
+      "S&D Room",
+      "sq.ft",
+      130,
+      90,
+      130,
+      90,
+      0,
+      0
+    ],
+    [
+      "E",
+      "Cove — Light cove formed along the false ceiling profile for concealed LED strip lighting (light fittings measured separately).",
+      "S&D Room",
+      "r.ft",
+      60,
+      50,
+      60,
+      50,
+      0,
+      0
+    ],
+    [
+      "E",
+      "False Ceiling — Gypsum board false ceiling on GI framework suspended from the slab, joints taped and finished, ready to receive paint.",
+      "Kids' Room",
+      "sq.ft",
+      220,
+      90,
+      220,
+      90,
+      0,
+      0
+    ],
+    [
+      "E",
+      "Cove — Light cove formed along the false ceiling profile for concealed LED strip lighting (light fittings measured separately).",
+      "Kids' Room",
+      "r.ft",
+      100,
+      50,
+      100,
+      50,
+      0,
+      0
+    ],
+    [
+      "E",
+      "False Ceiling — Gypsum board false ceiling on GI framework suspended from the slab, joints taped and finished, ready to receive paint.",
+      "Kids' Room",
+      "sq.ft",
+      130,
+      90,
+      130,
+      90,
+      0,
+      0
+    ],
+    [
+      "E",
+      "Cove — Light cove formed along the false ceiling profile for concealed LED strip lighting (light fittings measured separately).",
+      "Kids' Room",
+      "r.ft",
+      60,
+      50,
+      60,
+      50,
+      0,
+      0
+    ],
+    [
+      "E",
+      "PVC Ceiling — Moisture-proof PVC panel false ceiling on framework, with trap door for access to services where required.",
+      "Passage",
+      "sq.ft",
+      60,
+      220,
+      60,
+      220,
+      0,
+      0
+    ],
+    [
+      "E",
+      "PVC Ceiling — Moisture-proof PVC panel false ceiling on framework, with trap door for access to services where required.",
+      "Common Bath",
+      "sq.ft",
+      45,
+      220,
+      45,
+      220,
+      0,
+      0
+    ],
+    [
+      "E",
+      "PVC Ceiling — Moisture-proof PVC panel false ceiling on framework, with trap door for access to services where required.",
+      "S&D Bath",
+      "sq.ft",
+      45,
+      220,
+      45,
+      220,
+      0,
+      0
+    ],
+    [
+      "E",
+      "PVC Ceiling — Moisture-proof PVC panel false ceiling on framework, with trap door for access to services where required.",
+      "Kids' Bath",
+      "sq.ft",
+      45,
+      220,
+      45,
+      220,
+      0,
+      0
+    ],
+    [
+      "E",
+      "Wall Punning — POP punning to wall surfaces in true line and level, ready to receive paint.",
+      "All",
+      "sq.ft",
+      200,
+      65,
+      200,
+      65,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Quick Counter — Counter unit with storage below in plywood with laminate finish, as per design.",
+      "Living",
+      "sq.ft",
+      27,
+      1500,
+      27,
+      1500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "TV Unit — Wall-mounted TV console in plywood with laminate finish, with drawers or shutters and provision for concealed wiring.",
+      "Living",
+      "sq.ft",
+      12,
+      1500,
+      12,
+      1500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "TV Panelling — Decorative wall panelling on plywood backing with laminate finish of approved shade, including edge detailing. Provision for concealed TV wiring.",
+      "Living",
+      "sq.ft",
+      90,
+      500,
+      90,
+      500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Dining Side Panelling — Decorative wall panelling on plywood backing with laminate finish of approved shade, including edge detailing.",
+      "Living",
+      "sq.ft",
+      120,
+      500,
+      120,
+      500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Passage Panelling — Decorative wall panelling on plywood backing with laminate finish of approved shade, including edge detailing.",
+      "Living",
+      "sq.ft",
+      50,
+      500,
+      50,
+      500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Storage Space - Duct — Shutters and shelves in plywood with laminate finish to form storage within the duct recess.",
+      "Living",
+      "sq.ft",
+      16,
+      800,
+      16,
+      800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Invisible Wall Bed - Approx. — Wall-mounted fold-away bed with lift mechanism, concealed within panelling when closed. Approximate; subject to final size and mechanism.",
+      "S&D Room",
+      "nos",
+      1,
+      100000,
+      1,
+      100000,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Wall Panelling — Decorative wall panelling on plywood backing with laminate finish of approved shade, including edge detailing.",
+      "S&D Room",
+      "sq.ft",
+      80,
+      500,
+      80,
+      500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Wardrobe — Full-height wardrobe in plywood with laminate finish inside and out, with shelves, hanging rail, drawers and soft-close hardware as per design.",
+      "S&D Room",
+      "sq.ft",
+      60,
+      500,
+      60,
+      500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Study Table - HAT - Approx. — Study table as per design. Approximate; to be finalised on selection.",
+      "S&D Room",
+      "nos",
+      1,
+      20000,
+      1,
+      20000,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Overhead Storage — Overhead storage unit in plywood with laminate finish, with shutters and soft-close hardware.",
+      "S&D Room",
+      "sq.ft",
+      16,
+      1500,
+      16,
+      1500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Chest of Drawers — Chest of drawers in plywood with laminate finish, on soft-close drawer channels.",
+      "S&D Room",
+      "sq.ft",
+      16,
+      1800,
+      16,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Multi Utility Storage — Multi-utility storage unit in plywood with laminate finish, with shelves, shutters and drawers as per design.",
+      "Kids' Room",
+      "sq.ft",
+      20,
+      1650,
+      20,
+      1650,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Wardrobe — Full-height wardrobe in plywood with laminate finish inside and out, with shelves, hanging rail, drawers and soft-close hardware as per design.",
+      "Kids' Room",
+      "sq.ft",
+      27,
+      1800,
+      27,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Wardrobe — Full-height wardrobe in plywood with laminate finish inside and out, with shelves, hanging rail, drawers and soft-close hardware as per design.",
+      "Kids' Room",
+      "sq.ft",
+      54,
+      1800,
+      54,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Single Bed (Assuming LP's Bunk is used) — Single bed in plywood with laminate finish, with headboard and storage below as per design. Mattress excluded.",
+      "Kids' Room",
+      "sq.ft",
+      18,
+      1650,
+      18,
+      1650,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Bed Storage and Platform — Raised platform with storage below in plywood with laminate finish, as per design.",
+      "Kids' Room",
+      "sq.ft",
+      50,
+      1650,
+      50,
+      1650,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Slide — Play slide in plywood with laminate finish and rounded, child-safe edges, as per design.",
+      "Kids' Room",
+      "sq.ft",
+      14,
+      1250,
+      14,
+      1250,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Step Boxes & Storage Below — Step boxes with storage below in plywood with laminate finish and child-safe edges, as per design.",
+      "Kids' Room",
+      "sq.ft",
+      30,
+      1500,
+      30,
+      1500,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Single Bed — Single bed in plywood with laminate finish, with headboard and storage below as per design. Mattress excluded.",
+      "Mom's Room",
+      "sq.ft",
+      18,
+      1650,
+      18,
+      1650,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Wardrobe — Full-height wardrobe in plywood with laminate finish inside and out, with shelves, hanging rail, drawers and soft-close hardware as per design.",
+      "Mom's Room",
+      "sq.ft",
+      60,
+      1800,
+      60,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Storage Space - Duct — Shutters and shelves in plywood with laminate finish to form storage within the duct recess.",
+      "Mom's Room",
+      "sq.ft",
+      16,
+      800,
+      16,
+      800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Storage Unit — Storage unit in plywood with laminate finish, with shelves and shutters as per design.",
+      "Mom's Room",
+      "sq.ft",
+      16,
+      1800,
+      16,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Mandir Unit — Mandir unit in plywood with laminate finish as per design, with storage drawers and provision for lighting.",
+      "Mom's Room",
+      "sq.ft",
+      21,
+      1800,
+      21,
+      1800,
+      0,
+      0
+    ],
+    [
+      "F",
+      "Kitchen Shutter Replacement — Replacement of existing kitchen cabinet shutters with new laminate-finished shutters, on existing carcass with hinges adjusted or replaced as required.",
+      "Kitchen",
+      "sq.ft",
+      80,
+      850,
+      80,
+      850,
+      0,
+      0
+    ],
+    [
+      "F",
+      "AC Panelling — Panelling in plywood with laminate finish to conceal AC piping and drain lines, with access where required.",
+      "All",
+      "sq.ft",
+      100,
+      850,
+      100,
+      850,
+      0,
+      0
+    ],
+    [
+      "G",
+      "Electrical Extra Wiring and Points — Additional concealed wiring and new or shifted points as per the revised layout, including conduits, wires, switches and sockets of approved make.",
+      "All",
+      "L.S.",
+      1,
+      50000,
+      1,
+      50000,
+      0,
+      0
+    ],
+    [
+      "G",
+      "Light Fittings — Supply and installation of light fittings: downlights, cove LED strips with drivers and decorative lights as per selection.",
+      "All",
+      "L.S.",
+      1,
+      50000,
+      1,
+      50000,
+      0,
+      0
+    ],
+    [
+      "H",
+      "Ceiling Paint — Interior emulsion paint of approved shade in two or more coats over primer, including surface preparation and putty touch-up.",
+      "All",
+      "sq.ft",
+      1100,
+      45,
+      1100,
+      45,
+      0,
+      0
+    ],
+    [
+      "H",
+      "Wall Paint — Interior emulsion paint of approved shade in two or more coats over primer, including surface preparation and putty touch-up.",
+      "All",
+      "sq.ft",
+      2750,
+      45,
+      2750,
+      45,
+      0,
+      0
+    ],
+    [
+      "I",
+      "Design & Consultancy — Space planning, design development, working drawings, material selection and periodic site supervision, charged on carpet area.",
+      "All",
+      "sq.ft",
+      1000,
+      150,
+      1000,
+      150,
+      0,
+      0
+    ]
+  ],
+  "suggestions": [],
+  "lineNotes": {},
+  "brief": [
+    [
+      "Height",
+      "About 9'-3\" floor to slab. False ceiling kept to a 6\" drop at most, with light coves."
+    ],
+    [
+      "Storage",
+      "Full-height wardrobes in every bedroom, with lofts up to the ceiling."
+    ],
+    [
+      "Doors",
+      "Sliding doors kept where the plan shows them, opening the same way."
+    ],
+    [
+      "Your bedroom",
+      "An invisible wall bed that folds away against the wall, freeing the floor by day."
+    ],
+    [
+      "Kids' room",
+      "Double bed below, single bunk above, a slide on one side and box-storage steps with drawers on the other."
+    ],
+    [
+      "Mom's room",
+      "A mandir unit, wardrobes, and a single bed with storage."
+    ]
+  ],
+  "drawings": [
+    [
+      "plan_s.jpg",
+      "plan.jpg",
+      "Final plan, whole flat",
+      "ISW/SDS/26-27/007"
+    ],
+    [
+      "p_living.jpg",
+      "p_living.jpg",
+      "Living room",
+      "Detail from the final plan"
+    ],
+    [
+      "p_dining.jpg",
+      "p_dining.jpg",
+      "Dining and entrance",
+      "Detail from the final plan"
+    ],
+    [
+      "p_sd.jpg",
+      "p_sd.jpg",
+      "S&D bedroom and bath",
+      "Detail from the final plan"
+    ],
+    [
+      "p_kids.jpg",
+      "p_kids.jpg",
+      "Kids' bedroom",
+      "Detail from the final plan"
+    ],
+    [
+      "p_mom.jpg",
+      "p_mom.jpg",
+      "Mom's bedroom and common bath",
+      "Detail from the final plan"
+    ]
+  ],
+  "views": [
+    [
+      "Whole flat",
+      "Overview"
+    ],
+    [
+      "Living",
+      "Towards the TV wall and dining"
+    ],
+    [
+      "Living",
+      "Towards the window"
+    ],
+    [
+      "Living",
+      "Dining from the entrance"
+    ],
+    [
+      "S&D bedroom",
+      "Wall bed closed"
+    ],
+    [
+      "S&D bedroom",
+      "Wall bed open"
+    ],
+    [
+      "S&D bedroom",
+      "Wardrobes and entry"
+    ],
+    [
+      "S&D bedroom",
+      "Study and window"
+    ],
+    [
+      "Kids' room",
+      "Bunk with slide and box steps"
+    ],
+    [
+      "Kids' room",
+      "From the window"
+    ],
+    [
+      "Kids' room",
+      "From the entry"
+    ],
+    [
+      "Mom's room",
+      "Towards window and mandir"
+    ],
+    [
+      "Mom's room",
+      "Mandir close-up"
+    ],
+    [
+      "Mom's room",
+      "Wardrobes and entry"
+    ]
+  ],
+  "terms": [
+    "Prices are valid for 30 days from the date of this proposal.",
+    "GST is charged extra at the rate applicable on the date of invoice.",
+    "Quantities are estimated from drawings; billing is on jointly measured quantities.",
+    "Work begins after the advance and signed drawings. Changes after sign-off are priced as variations and approved in writing before work.",
+    "Materials and makes follow the approved make list; equivalents only with your approval.",
+    "Society permissions, deposits and working-hour rules are arranged by the client; we follow them on site.",
+    "The site is handed over vacant, with water and power available.",
+    "Delays caused by scope changes, late payments or site access are added to the timeline.",
+    "This proposal supersedes all earlier estimates for this project."
+  ],
+  "warranty": {
+    "items": [
+      "Carpentry and modular units",
+      "False ceiling and POP work",
+      "Waterproofing and tiling",
+      "Electrical and plumbing installation"
+    ],
+    "text": "If there is a defect in workmanship, we put it right within a year of handover. Hardware, fittings and appliances carry their makers' warranties."
+  },
+  "contractorTerms": [
+    "Scope and value. Work as per approved drawings, quotation and make list, within the contract value of ₹19,00,000. GST extra, only against a valid GST invoice.",
+    "Fixed rates. Rates hold until completion. No extra item or change without written approval from you and us.",
+    "Materials. Samples and makes approved by us before ordering; rejected material removed at the contractor's cost.",
+    "Billing. On joint measurement only. Every bill is checked and certified by us before you pay.",
+    "Payments. 10% mobilisation advance, then stage bills (civil and plumbing, carpentry, finishing), with 5% retention held for 3 months after handover.",
+    "Timeline. About 3 months on site, with a weekly progress update. Delays caused by the contractor attract a deduction of 0.5% of the contract value per week, up to 5%.",
+    "Site conduct. Society rules and working hours followed; floors and fittings protected; debris cleared daily; safety gear on site.",
+    "People. Labour, insurance and statutory compliance are the contractor's responsibility. No subcontracting of a trade without our approval.",
+    "Handover. Snag-free, deep-cleaned handover. Workmanship defects reported in the first year are put right within 7 days."
+  ],
+  "included": [
+    "Design, working drawings and 3D views",
+    "Coordination of all agencies and regular site visits",
+    "Quality and progress checks, measurement and bill certification",
+    "Floor protection, debris removal and final deep cleaning"
+  ],
+  "excluded": [
+    "Loose furniture, curtains, appliances and décor",
+    "Light fittings beyond the stated allowance",
+    "Society deposits and permission charges",
+    "Structural changes and work outside the flat",
+    "GST"
+  ],
+  "journey": [
+    [
+      "Listen",
+      "Site visit and brief"
+    ],
+    [
+      "Plan",
+      "Layouts and budget. You are here"
+    ],
+    [
+      "Design",
+      "3D views, drawings, scope frozen"
+    ],
+    [
+      "Build",
+      "About 3 months on site"
+    ],
+    [
+      "Hand over",
+      "Snags closed, deep clean"
+    ],
+    [
+      "Care",
+      "Help after you move in"
+    ]
+  ],
+  "journeyNow": 1,
+  "team": [
+    [
+      "Interior designers",
+      "Plans, finishes and detailing"
+    ],
+    [
+      "3D artists",
+      "Views of your home before work begins"
+    ],
+    [
+      "Project coordinator",
+      "One contact from brief to handover"
+    ],
+    [
+      "Site supervisors",
+      "Quality and pace on site, every day"
+    ],
+    [
+      "Quantity surveyor",
+      "Measures quantities and certifies bills"
+    ],
+    [
+      "MEPF engineers",
+      "Installation and upkeep of services"
+    ]
+  ],
+  "company": {
+    "name": "Ina SpaceWorks",
+    "legal": "Ina TechFM Global Solution Pvt. Ltd.",
+    "whatsapp": "919156802555",
+    "phone": "+91 9156 802 555",
+    "email": "evolve@inaspaceworks.com",
+    "address": "1st Floor, C-Wing, MBC Park, G.B. Road, Kasarvadavli, Thane West 400 615",
+    "web": "https://www.inaspaceworks.com"
+  },
+  "lead": {
+    "name": "Jaisalil Shilewant",
+    "title": "Vice President, Design & Projects, and your point of contact. 22+ years in residential, hospitality and corporate interiors.",
+    "photo": "jai.jpg"
+  },
+  "createdBy": {
+    "uniqueId": "ISW-ADM-001",
+    "name": "Jai Salil",
+    "createdAt": "2026-12-02T06:44:51.572Z"
+  },
+  "lastEnhancedAt": "2026-12-02T06:57:38.947Z"
+}

@@ -1,0 +1,9 @@
+node_modules
+.next
+.env
+.env.local
+data/acceptances/*.json
+data/acceptances/*.pdf
+data/db/
+data/uploads/
+public/uploads/
