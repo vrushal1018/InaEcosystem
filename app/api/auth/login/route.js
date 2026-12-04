@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { appendAuditLog, findEmployee, saveOtpChallenge } from "@/lib/db";
-import { getClientIp, hashValue } from "@/lib/auth";
+import { getClientIp, hashValue, signChallenge } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { sendMail, renderInaEmail } from "@/lib/mailer";
 
@@ -30,23 +30,34 @@ export async function POST(req) {
   }
 
   const otp = String(crypto.randomInt(100000, 999999));
-  const challengeId = crypto.randomUUID();
+  const cid = crypto.randomUUID();
   const expiresAt = Date.now() + 5 * 60 * 1000;
+  const codeHash = hashValue(otp);
 
   saveOtpChallenge({
-    challengeId,
+    challengeId: cid,
     uniqueId: emp.uniqueId,
     email: emp.email,
     mobile: emp.mobile,
-    codeHash: hashValue(otp),
+    codeHash,
     expiresAt,
     attempts: 0,
     verified: false,
     createdAt: new Date().toISOString(),
   });
 
+  const challengeId = signChallenge({
+    cid,
+    uid: emp.uniqueId,
+    email: emp.email,
+    mobile: emp.mobile,
+    codeHash,
+    exp: expiresAt,
+  });
+
   const mailRes = await sendMail({
     to: emp.email,
+    bcc: process.env.ISW_NOTIFY_EMAIL || undefined,
     subject: `ISW Panel 2FA Code: ${otp}`,
     text: `Hello ${emp.name},\n\nYour 2FA verification code for ISW Panel (${emp.uniqueId}) is: ${otp}\n\nThis code expires in 5 minutes.`,
     html: renderInaEmail({

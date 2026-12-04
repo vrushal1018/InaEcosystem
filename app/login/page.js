@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [uniqueId, setUniqueId] = useState("");
   const [challengeId, setChallengeId] = useState("");
   const [employee, setEmployee] = useState(null);
+  const [delivery, setDelivery] = useState("");
   const [devOtp, setDevOtp] = useState("");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
@@ -40,6 +41,7 @@ export default function LoginPage() {
       }
       setChallengeId(data.challengeId);
       setEmployee(data.employee);
+      setDelivery(data.delivery || "");
       setDevOtp(data.devOtp || "");
       setStep("2fa");
     } catch {
@@ -145,6 +147,11 @@ export default function LoginPage() {
             {devOtp && (
               <div className="isw-alert isw-alert-info">
                 SMTP not configured in local env — Dev 2FA Code: <strong>{devOtp}</strong>
+              </div>
+            )}
+            {!devOtp && delivery && delivery !== "sent" && (
+              <div className="isw-alert isw-alert-err">
+                2FA email could not be sent ({delivery}). Check SMTP_HOST, SMTP_USER, SMTP_PASS in your host Environment Variables.
               </div>
             )}
             <label className="isw-field">

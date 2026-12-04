@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { appendAuditLog, findEmployee, getOtpChallenge, updateOtpChallenge } from "@/lib/db";
-import { createIdTokenSession, getClientIp, hashValue, SESSION_COOKIE } from "@/lib/auth";
+import { createIdTokenSession, getClientIp, hashValue, SESSION_COOKIE, verifySignedChallenge } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -20,29 +20,43 @@ export async function POST(req) {
     return NextResponse.json({ error: "Enter a valid 6-digit verification code." }, { status: 400 });
   }
 
-  const challenge = getOtpChallenge(challengeId);
-  if (!challenge || challenge.verified) {
+  // Verify signed challenge token (works across serverless instances) + local DB check if present
+  const signed = verifySignedChallenge(challengeId);
+  const dbChallenge = getOtpChallenge(signed?.cid || challengeId);
+
+  if (!signed && (!dbChallenge || dbChallenge.verified)) {
     return NextResponse.json({ error: "Invalid or already used 2FA challenge." }, { status: 401 });
   }
-  if (Date.now() > challenge.expiresAt) {
+
+  const exp = signed?.exp || dbChallenge?.expiresAt || 0;
+  if (Date.now() > exp) {
     return NextResponse.json({ error: "2FA code expired. Please sign in again." }, { status: 401 });
   }
-  if (challenge.attempts >= 5) {
-    return NextResponse.json({ error: "Too many incorrect attempts. Please sign in again." }, { status: 403 });
+
+  if (dbChallenge) {
+    if (dbChallenge.verified) {
+      return NextResponse.json({ error: "Invalid or already used 2FA challenge." }, { status: 401 });
+    }
+    if (dbChallenge.attempts >= 5) {
+      return NextResponse.json({ error: "Too many incorrect attempts. Please sign in again." }, { status: 403 });
+    }
   }
 
-  if (challenge.codeHash !== hashValue(code)) {
-    updateOtpChallenge(challengeId, { attempts: challenge.attempts + 1 });
-    appendAuditLog({ actor: challenge.uniqueId, action: "2FA_FAILED", detail: "Wrong OTP entered", ip });
+  const expectedHash = signed?.codeHash || dbChallenge?.codeHash;
+  if (expectedHash !== hashValue(code)) {
+    if (dbChallenge) updateOtpChallenge(dbChallenge.challengeId, { attempts: dbChallenge.attempts + 1 });
+    appendAuditLog({ actor: signed?.uid || dbChallenge?.uniqueId || "unknown", action: "2FA_FAILED", detail: "Wrong OTP entered", ip });
     return NextResponse.json({ error: "Incorrect 2FA code." }, { status: 401 });
   }
 
-  updateOtpChallenge(challengeId, { verified: true, verifiedAt: new Date().toISOString() });
+  if (dbChallenge) {
+    updateOtpChallenge(dbChallenge.challengeId, { verified: true, verifiedAt: new Date().toISOString() });
+  }
 
   const emp = findEmployee({
-    email: challenge.email,
-    mobile: challenge.mobile,
-    uniqueId: challenge.uniqueId,
+    email: signed?.email || dbChallenge?.email,
+    mobile: signed?.mobile || dbChallenge?.mobile,
+    uniqueId: signed?.uid || dbChallenge?.uniqueId,
   });
   if (!emp) {
     return NextResponse.json({ error: "Employee account is no longer active." }, { status: 403 });
@@ -65,7 +79,7 @@ export async function POST(req) {
     tokenId,
     expiresAt,
     user: { uniqueId: emp.uniqueId, name: emp.name, email: emp.email, role: emp.role },
-    redirectTo: emp.role === "admin" ? "/panel" : "/panel",
+    redirectTo: "/panel",
   });
 
   res.cookies.set(SESSION_COOKIE, token, {
