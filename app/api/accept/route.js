@@ -7,6 +7,7 @@ import { appendAuditLog } from "@/lib/db";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
 import { getWritableDataDir } from "@/lib/storage";
 import { isSupabaseConfigured, sbUpsert, sbUploadFile } from "@/lib/supabase";
+import { getDigiLockerAttachmentBuffers, getDigiLockerConfig, getDigiLockerSubmission, validateSubmittedDocs } from "@/lib/digilocker";
 
 export const runtime = "nodejs";
 
@@ -23,6 +24,19 @@ export async function POST(req) {
   if (!data) return Response.json({ error: "unknown proposal" }, { status: 404 });
   const a = body.acceptance;
   if (!/^\+91[6-9]\d{9}$/.test(a.mobile || "") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email || "")) return Response.json({ error: "invalid contact" }, { status: 400 });
+
+  // Verify DigiLocker 2-of-3 document submission
+  const dlSubId = String(body.digilockerSubmissionId || "").trim();
+  const dlSub = dlSubId ? await getDigiLockerSubmission(dlSubId) : null;
+  const dlCfg = getDigiLockerConfig();
+  const dlCheck = dlSub ? validateSubmittedDocs(dlSub.documents || [], dlCfg) : { ok: false };
+  if (!dlSub || !dlCheck.ok) {
+    return Response.json(
+      { error: `DigiLocker verification required: at least ${dlCfg.minRequired} of ${dlCfg.requiredDocs.length} documents must be authorized.` },
+      { status: 400 }
+    );
+  }
+  const dlAttachments = await getDigiLockerAttachmentBuffers(dlSubId);
   const pdf = body.pdfBase64 ? Buffer.from(body.pdfBase64, "base64") : null;
   if (pdf && pdf.length > 8 * 1024 * 1024) return Response.json({ error: "pdf too large" }, { status: 413 });
   const id = `${body.slug}-${Date.now()}`;
@@ -89,24 +103,29 @@ export async function POST(req) {
       badge: "NEW ACCEPTANCE · ISW ALERT",
       subtitle: `${data.ref} Rev ${data.rev}`,
       title: `${a.name} accepted ${projectTitle}`,
-      intro: "A client has formally accepted the proposal online. The accepted PDF is attached.",
+      intro: "A client has formally accepted the proposal online. The accepted PDF and DigiLocker-verified documents are attached.",
       highlight: worksStr ? `Accepted Works: ${worksStr}` : "",
       rows: [
         ["Client", a.name],
         ["Mobile", a.mobile],
         ["Email", a.email],
         ["Site Address", a.address],
+        ["DigiLocker Ref", `${dlSub.id} (${(dlSub.documents || []).map((d) => d.label).join(", ")})`],
         a.pin ? ["Map Pin", `https://www.google.com/maps?q=${a.pin.lat},${a.pin.lng}`] : null,
         ["Accepted On", a.acceptedAt],
       ],
       summaryBlock: body.summary || "",
     });
+    const adminAttachments = [
+      ...(pdf ? [{ filename, content: pdf }] : []),
+      ...dlAttachments.map((d) => ({ filename: d.filename, content: d.content })),
+    ];
     await sendMail({
       to: notifyTo,
       subject: `Accepted: ${data.ref} R${data.rev} by ${a.name}`,
-      text: `${a.name}\n${a.mobile} · ${a.email}\n${a.address}${a.pin ? `\nPin: https://www.google.com/maps?q=${a.pin.lat},${a.pin.lng}` : ""}\nAccepted ${a.acceptedAt}\n\n${body.summary}`,
+      text: `${a.name}\n${a.mobile} · ${a.email}\n${a.address}\nDigiLocker: ${dlSub.id} (${(dlSub.documents || []).map((d) => d.label).join(", ")})${a.pin ? `\nPin: https://www.google.com/maps?q=${a.pin.lat},${a.pin.lng}` : ""}\nAccepted ${a.acceptedAt}\n\n${body.summary}`,
       html: adminHtml,
-      attachments: pdf ? [{ filename, content: pdf }] : [],
+      attachments: adminAttachments,
     });
   }
   result.email = m1.status;

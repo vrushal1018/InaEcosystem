@@ -19,7 +19,39 @@ export default function AcceptForm() {
   const [acc, setAcc] = useState(null);
   const [busy, setBusy] = useState("");
   const [sent, setSent] = useState(null);
-  useEffect(() => { try { const a = JSON.parse(localStorage.getItem(key) || "null"); if (a) setAcc(a); } catch (e) {} }, [key]);
+  const [dlCfg, setDlCfg] = useState({ requiredDocs: ["aadhaar", "pan", "esign"], minRequired: 2, availableDocs: [] });
+  const [dlSub, setDlSub] = useState(null); // { id, docs }
+  const [dlErr, setDlErr] = useState("");
+
+  useEffect(() => {
+    try { const a = JSON.parse(localStorage.getItem(key) || "null"); if (a) setAcc(a); } catch (e) {}
+    const dlKey = "isw-dl-" + data.slug;
+    try {
+      const savedDl = JSON.parse(localStorage.getItem(dlKey) || "null");
+      if (savedDl?.id) setDlSub(savedDl);
+    } catch {}
+    fetch("/api/digilocker/config").then((r) => r.json()).then(setDlCfg).catch(() => {});
+
+    const sp = new URLSearchParams(window.location.search);
+    const okId = sp.get("dl_ok");
+    const okDocs = sp.get("dl_docs");
+    const errCode = sp.get("dl_err");
+    if (okId) {
+      const rec = { id: okId, docs: (okDocs || "").split(",").filter(Boolean) };
+      setDlSub(rec);
+      setDlErr("");
+      try { localStorage.setItem(dlKey, JSON.stringify(rec)); } catch {}
+    } else if (errCode) {
+      const missing = sp.get("dl_missing");
+      const met = sp.get("dl_met");
+      const min = sp.get("dl_min");
+      setDlErr(
+        errCode === "insufficient"
+          ? `Only ${met} of ${min} required DigiLocker documents shared. Missing: ${missing}. Please reconnect DigiLocker.`
+          : `DigiLocker verification incomplete (${errCode}). Please try again.`
+      );
+    }
+  }, [key, data.slug]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const validate = () => {
@@ -35,6 +67,7 @@ export default function AcceptForm() {
     e.preventDefault();
     const { b, mob } = validate(); setBad(b);
     if (b.length) { setErr("Please check the highlighted fields: a 10-digit mobile, a valid email and a 6-digit PIN."); return; }
+    if (!dlSub?.id) { setErr(`Please connect DigiLocker and share at least ${dlCfg.minRequired || 2} of ${dlCfg.requiredDocs?.length || 3} required documents before accepting.`); return; }
     if (!ok) { setErr("Please confirm you have read the proposal."); return; }
     setErr(""); setBusy("Preparing your copy…");
     const a = { name: f.name.trim(), mobile: "+91" + mob, email: f.email.trim(), address: formatAddress(f), addressParts: f, pin, acceptedAt: new Date().toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Kolkata" }) };
@@ -44,8 +77,9 @@ export default function AcceptForm() {
       const b64 = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(",")[1]); fr.readAsDataURL(blob); });
       setBusy("Sending your copy by email and WhatsApp…");
       const res = await fetch("/api/accept", { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: data.slug, rev: data.rev, acceptance: a, state: st, totals: { works: c.w, recommended: c.rt, fee: data.money.fee }, summary: summary(), pdfBase64: b64 }) });
+        body: JSON.stringify({ slug: data.slug, rev: data.rev, acceptance: a, state: st, totals: { works: c.w, recommended: c.rt, fee: data.money.fee }, summary: summary(), digilockerSubmissionId: dlSub.id, pdfBase64: b64 }) });
       const out = await res.json().catch(() => ({}));
+      if (!res.ok) { setErr(out.error || "Could not complete acceptance."); setBusy(""); return; }
       setSent(out);
       const url = URL.createObjectURL(blob);
       const rec = { ...a, pdfUrl: url, id: out.id };
@@ -90,6 +124,39 @@ export default function AcceptForm() {
                 onAddress={(g) => setF((x) => ({ ...x, city: x.city || g.city, state: x.state || g.state, pin: x.pin || g.pin, location: x.location || g.location }))} />
               */}
             </div></fieldset>
+            <fieldset><legend>Security Verification (DigiLocker Only)</legend>
+              <div style={{ fontSize: 13.5, color: "#333", marginBottom: 10 }}>
+                Required documents:{" "}
+                <strong>
+                  {(dlCfg.requiredDocs || ["aadhaar", "pan", "esign"])
+                    .map((id) => dlCfg.availableDocs?.find((d) => d.id === id)?.label || id.toUpperCase())
+                    .join(" | ")}
+                </strong>{" "}
+                — <strong>Minimum {dlCfg.minRequired || 2} of {(dlCfg.requiredDocs || []).length || 3} required</strong> (gallery uploads are disabled; authorization via DigiLocker only).
+              </div>
+              {dlErr && <div className="isw-alert isw-alert-err" style={{ marginBottom: 10 }}>{dlErr}</div>}
+              {dlSub?.id ? (
+                <div className="isw-alert isw-alert-ok" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                  <span>
+                    <strong>✓ DigiLocker Verified</strong> ({dlSub.docs.map((d) => d.toUpperCase()).join(", ")}) · Ref <code>{dlSub.id}</code>
+                  </span>
+                  <a
+                    className="btn"
+                    style={{ minHeight: 36, padding: "6px 12px", fontSize: 12 }}
+                    href={`/api/digilocker/auth?slug=${encodeURIComponent(data.slug)}&name=${encodeURIComponent(f.name || "")}&email=${encodeURIComponent(f.email || "")}`}
+                  >
+                    Re-verify DigiLocker
+                  </a>
+                </div>
+              ) : (
+                <a
+                  className="btn pri"
+                  href={`/api/digilocker/auth?slug=${encodeURIComponent(data.slug)}&name=${encodeURIComponent(f.name || "")}&email=${encodeURIComponent(f.email || "")}`}
+                >
+                  Connect DigiLocker &amp; Share Documents
+                </a>
+              )}
+            </fieldset>
             <label className="chk"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} /> I have read the quotation, payment schedule and terms in this proposal.</label>
             <div className="err" role="alert">{err}</div>
             <div className="btns"><button className="btn pri" type="submit" disabled={!!busy}>{busy || "Accept proposal"}</button>

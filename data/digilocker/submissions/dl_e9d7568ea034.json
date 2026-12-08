@@ -1,0 +1,34 @@
+{
+  "id": "dl_e9d7568ea034",
+  "slug": "demo-0e226c",
+  "mode": "sandbox",
+  "holderName": "Vrushal Pachupate",
+  "clientEmail": "vrushalpachupate@gmail.com",
+  "metCount": 2,
+  "minRequired": 2,
+  "adminDecision": "pending",
+  "adminRemarks": "",
+  "createdAt": "2026-12-08T11:12:13.354Z",
+  "documents": [
+    {
+      "type": "aadhaar",
+      "label": "Aadhaar",
+      "issuer": "UIDAI",
+      "uri": "digilocker://sandbox/aadhaar/aa31535b",
+      "filename": "aadhaar.pdf",
+      "mime": "application/pdf",
+      "size": 857,
+      "verified": true
+    },
+    {
+      "type": "pan",
+      "label": "PAN",
+      "issuer": "Income Tax Department",
+      "uri": "digilocker://sandbox/pan/d60e232d",
+      "filename": "pan.pdf",
+      "mime": "application/pdf",
+      "size": 869,
+      "verified": true
+    }
+  ]
+}
