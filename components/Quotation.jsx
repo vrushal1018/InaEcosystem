@@ -4,6 +4,7 @@ import * as XLSX from "xlsx";
 import { useQuote } from "./QuoteProvider";
 import MoneyInput from "./MoneyInput";
 import { Divider } from "./Brand";
+import QuotationSheetModal from "./QuotationSheetModal";
 import { fmt } from "@/lib/format";
 import { favoredSource } from "@/lib/quote";
 
@@ -33,6 +34,7 @@ export default function Quotation() {
   const vendors = m.VENDORS || [];
   const primaryLabel = data.primaryLabel || "ISW estimate";
   const [open, setOpen] = useState({});
+  const [viewSheet, setViewSheet] = useState(false);
   const allOpen = keys.every((k) => open[k]);
   const toggle = (k) => setOpen((o) => ({ ...o, [k]: !o[k] }));
 
@@ -94,6 +96,7 @@ export default function Quotation() {
         {(data.suggestions || []).length > 0 && <button className="btn sm" type="button" onClick={applyAll}>Apply all suggestions</button>}
         <button className="btn sm" type="button" onClick={fullScope}>Full scope</button>
         <button className="btn sm" type="button" onClick={exportCustomExcel}>Download Excel (.xlsx)</button>
+        <button className="btn sm pri" type="button" onClick={() => setViewSheet(true)}>View Quotation</button>
       </div>
       <div className="tw"><table id="qt">
         <thead>
@@ -118,7 +121,20 @@ export default function Quotation() {
                   const sv = ids.reduce((a, i) => a + (v.amounts[i] || 0), 0);
                   return <td key={v.name} className="r tn" data-l={`${v.name} ₹`}>{fmt(sv)}</td>;
                 })}
-                <td className={"yp sp" + (st.sp[k] != null ? " on" : "")}><MoneyInput value={st.sp[k]} onChange={(v) => setSectionPrice(k, v)} label={"Your price for " + m.SECS[k]} /></td>
+                {(() => {
+                  const secLive = c.secEff ? c.secEff(k) : ids.reduce((a, i) => a + c.eff(i), 0);
+                  const secChanged = st.sp[k] != null || ids.some((i) => st.price[i] != null || !st.inc[i] || (st.pick && st.pick[i]));
+                  return (
+                    <td className={"yp sp" + (st.sp[k] != null ? " on" : "")} data-l="Your price ₹">
+                      <MoneyInput
+                        value={st.sp[k]}
+                        onChange={(v) => setSectionPrice(k, v)}
+                        label={"Your price for " + m.SECS[k]}
+                        placeholder={secChanged ? `= ₹ ${fmt(secLive)}` : "Enter ₹"}
+                      />
+                    </td>
+                  );
+                })()}
               </tr>
               {ids.map((i) => {
                 const r = m.L[i], sg = m.BYLINE[i], note = data.lineNotes?.[i];
@@ -185,7 +201,7 @@ export default function Quotation() {
             <td colSpan={2}>Total, all items</td>
             <td className="r iw" data-l={`${primaryLabel} ₹`}>{fmt(m.ISWT)}</td>
             {vendors.map((v) => <td key={v.name} className="r tn" data-l={`${v.name} ₹`}>{fmt(v.total)}</td>)}
-            <td className="r yt"><b>{c.anyClient ? fmt(c.w) : ""}</b></td>
+            <td className="r yt" data-l="Selected Total ₹"><b>{fmt(c.w)}</b></td>
           </tr>
           {data.money.fee > 0 && (
             <tr className="sec fee">
@@ -214,6 +230,7 @@ export default function Quotation() {
           <tr className="g"><td>GST</td><td className="r">Extra, if applicable</td></tr>
         </tbody></table>
       </div>
+      <QuotationSheetModal open={viewSheet} onClose={() => setViewSheet(false)} data={data} m={m} st={st} c={c} />
     </div></section>
   );
 }

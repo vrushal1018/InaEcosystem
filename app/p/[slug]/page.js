@@ -8,7 +8,7 @@ import Quotation, { Options, TotalBar } from "@/components/Quotation";
 import ReworkPanel from "@/components/ReworkPanel";
 import AcceptForm from "@/components/AcceptForm";
 import ProposalPreviewBar from "@/components/ProposalPreviewBar";
-import { About, Brief, Cover, Drawings, Footer, Journey, Statement, Team, Terms, Views } from "@/components/Sections";
+import { About, Cover, Drawings, Footer, Journey, Statement, Team, Terms, Views } from "@/components/Sections";
 
 export const dynamic = "force-dynamic";
 
@@ -43,7 +43,6 @@ export default async function ProposalPage({ params, searchParams }) {
       <About />
       <Statement />
       <Team data={data} />
-      <Brief data={data} />
       <Drawings data={data} />
       <Views data={data} />
       <div id="qwrap">

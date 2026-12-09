@@ -3,6 +3,7 @@ import path from "path";
 import crypto from "crypto";
 import { getClientIp, getCurrentSession } from "@/lib/auth";
 import { appendAuditLog } from "@/lib/db";
+import { appendProposalAuditEvent, computeProposalSha256 } from "@/lib/evidence";
 import { getProposalAsync, saveProposalAsync } from "@/lib/proposals";
 import { sendMail, sendWhatsAppDocument, renderInaEmail } from "@/lib/mailer";
 import { getWritableDataDir, getWritablePublicUploadDir } from "@/lib/storage";
@@ -65,11 +66,16 @@ export async function POST(req) {
       whatsappStatus = waRes.status;
     }
 
-    appendAuditLog({
+    await appendProposalAuditEvent({
+      slug: existing.slug,
+      ref: existing.ref,
+      rev: existing.rev,
+      action: mailStatus === "sent" || whatsappStatus === "sent" ? "PROPOSAL_LINK_SENT" : "PROPOSAL_PUBLISHED",
       actor: session.uniqueId,
-      action: "PROPOSAL_PUBLISHED",
-      detail: `Published draft /p/${existing.slug} for ${existing.client?.name} (mail=${mailStatus}, wa=${whatsappStatus})`,
       ip: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
+      detail: `Published draft /p/${existing.slug} for ${existing.client?.name} (mail=${mailStatus}, wa=${whatsappStatus})`,
+      metadata: { mailStatus, whatsappStatus, proposalSha256: computeProposalSha256({ proposal: updated }) },
     });
 
     return Response.json({
@@ -261,12 +267,32 @@ export async function POST(req) {
     whatsappStatus = waRes.status;
   }
 
-  appendAuditLog({
+  const proposalSha256 = computeProposalSha256({ proposal: proposalJson });
+  await appendProposalAuditEvent({
+    slug,
+    ref: proposalJson.ref,
+    rev: proposalJson.rev,
+    action: "PROPOSAL_GENERATED",
     actor: session.uniqueId,
-    action: mode === "draft" ? "PROPOSAL_DRAFT_SAVED" : "PROPOSAL_PUBLISHED",
-    detail: `${mode === "draft" ? "Saved draft" : "Published"} /p/${slug} for ${body.clientName} (mail=${mailStatus}, wa=${whatsappStatus})`,
     ip: getClientIp(req),
+    userAgent: req.headers.get("user-agent") || "unknown",
+    detail: `Generated /p/${slug} (${proposalJson.ref} Rev ${proposalJson.rev})`,
+    metadata: { proposalSha256, mode },
   });
+
+  if (mode === "publish" && (mailStatus === "sent" || whatsappStatus === "sent")) {
+    await appendProposalAuditEvent({
+      slug,
+      ref: proposalJson.ref,
+      rev: proposalJson.rev,
+      action: "PROPOSAL_LINK_SENT",
+      actor: session.uniqueId,
+      ip: getClientIp(req),
+      userAgent: req.headers.get("user-agent") || "unknown",
+      detail: `Proposal link sent to ${body.clientEmail || body.clientMobile} (mail=${mailStatus}, wa=${whatsappStatus})`,
+      metadata: { mailStatus, whatsappStatus },
+    });
+  }
 
   return Response.json({
     ok: true,

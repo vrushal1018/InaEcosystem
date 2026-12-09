@@ -4,7 +4,7 @@ import { useQuote } from "./QuoteProvider";
 import { fmt } from "@/lib/format";
 
 export default function ReworkPanel() {
-  const { data, st, c, summary } = useQuote();
+  const { data, m, st, c, summary } = useQuote();
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(null);
@@ -19,6 +19,19 @@ export default function ReworkPanel() {
     setErr("");
     setBusy(true);
     try {
+      let pdfBase64 = null;
+      try {
+        const { makeReworkComparisonPDF } = await import("@/lib/reworkPdf");
+        const blob = await makeReworkComparisonPDF({ data, m, st, c, note: note.trim() });
+        pdfBase64 = await new Promise((r) => {
+          const fr = new FileReader();
+          fr.onload = () => r(String(fr.result).split(",")[1]);
+          fr.readAsDataURL(blob);
+        });
+      } catch {
+        // Proceed even if PDF generation fails
+      }
+
       const res = await fetch("/api/rework", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -29,6 +42,7 @@ export default function ReworkPanel() {
           totals: { works: c.w },
           state: st,
           summary: summary(),
+          pdfBase64,
         }),
       });
       const json = await res.json().catch(() => ({}));
@@ -47,7 +61,7 @@ export default function ReworkPanel() {
       <div className="wrap">
         <div className="narrow" style={{ background: "#fff", border: "1px solid var(--line)", borderRadius: 14, padding: "22px 24px" }}>
           <p className="eyebrow" style={{ marginBottom: 6 }}>Want us to revise these prices?</p>
-          <h3 className="t3" style={{ marginBottom: 8 }}>Request a Price Rework (Rev {data.rev})</h3>
+          <h3 className="t3" style={{ marginBottom: 8 }}>Check My Revisions &amp; Request Rework (Rev {data.rev})</h3>
           <p className="muted" style={{ fontSize: 13.5, marginBottom: 14 }}>
             Enter your preferred figures in <b>Your price ₹</b> above, add a message below, and send it to Ina SpaceWorks. We will review and share an updated revision.
           </p>

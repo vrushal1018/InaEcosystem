@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ReworkReviewModal from "./ReworkReviewModal";
 
 export default function ProposalPreviewBar({
   slug,
@@ -23,6 +24,7 @@ export default function ProposalPreviewBar({
   const [edits, setEdits] = useState({});
   const [copied, setCopied] = useState(false);
   const [staffNote, setStaffNote] = useState("");
+  const [reviewOpen, setReviewOpen] = useState(false);
   const pendingReworks = (reworkHistory || []).filter((r) => r.status === "pending");
 
   async function issueRevision(reworkId, applyClientPrices = true) {
@@ -252,6 +254,14 @@ export default function ProposalPreviewBar({
               <button
                 type="button"
                 disabled={publishing}
+                onClick={() => setReviewOpen(true)}
+                style={{ background: "#f59e0b", color: "#111", border: "none", borderRadius: 4, padding: "5px 10px", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+              >
+                Review &amp; Edit Comparison
+              </button>
+              <button
+                type="button"
+                disabled={publishing}
                 onClick={() => issueRevision(pendingReworks[0].id, true)}
                 style={{ background: "#2495D3", color: "#fff", border: "none", borderRadius: 4, padding: "5px 10px", fontSize: 12, fontWeight: 600, cursor: "pointer" }}
               >
@@ -370,6 +380,20 @@ export default function ProposalPreviewBar({
             </div>
           )}
         </div>
+      )}
+      {pendingReworks[0] && (
+        <ReworkReviewModal
+          open={reviewOpen}
+          onClose={() => setReviewOpen(false)}
+          rework={pendingReworks[0]}
+          slug={slug}
+          rev={rev}
+          onIssued={(json) => {
+            setPubStatus("published");
+            setStatus(`Issued Rev ${json.rev} (₹${Math.round(json.contractValue).toLocaleString("en-IN")}) & mailed client (${json.mailStatus}).`);
+            router.refresh();
+          }}
+        />
       )}
     </div>
   );

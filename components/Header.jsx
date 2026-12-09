@@ -10,7 +10,6 @@ export default function Header() {
 
   const links = [
     ["about", "About us"],
-    ["brief", "Your brief"],
     ["drawings", "2D designs"],
     ["views", "3D views"],
     ["quote", "Quotation"],

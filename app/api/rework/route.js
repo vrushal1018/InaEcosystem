@@ -1,9 +1,13 @@
+import fs from "fs/promises";
+import path from "path";
 import crypto from "crypto";
 import { getClientIp } from "@/lib/auth";
-import { appendAuditLog } from "@/lib/db";
+import { appendProposalAuditEvent } from "@/lib/evidence";
 import { renderInaEmail, sendMail } from "@/lib/mailer";
 import { getProposalAsync, saveProposalAsync } from "@/lib/proposals";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { getWritableDataDir } from "@/lib/storage";
+import { isSupabaseConfigured, sbUploadFile } from "@/lib/supabase";
 
 export const runtime = "nodejs";
 
@@ -21,6 +25,22 @@ export async function POST(req) {
 
   const reworkId = `rw-${crypto.randomBytes(3).toString("hex")}`;
   const now = new Date().toISOString();
+  const pdf = body.pdfBase64 ? Buffer.from(body.pdfBase64, "base64") : null;
+  if (pdf && pdf.length > 8 * 1024 * 1024) {
+    return Response.json({ error: "Comparison PDF too large" }, { status: 413 });
+  }
+  if (pdf) {
+    try {
+      const rwDir = getWritableDataDir("reworks");
+      await fs.mkdir(rwDir, { recursive: true });
+      await fs.writeFile(path.join(rwDir, `${reworkId}.pdf`), pdf);
+      if (isSupabaseConfigured()) {
+        await sbUploadFile(`reworks/${reworkId}.pdf`, pdf, "application/pdf");
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
   const record = {
     id: reworkId,
     rev: String(body.rev || data.rev || "1"),
@@ -71,15 +91,21 @@ export async function POST(req) {
         ctaLabel: "Review & Issue Rework Revision",
         ctaUrl: previewLink,
       }),
+      attachments: pdf ? [{ filename: `ISW_Rework_Comparison_${slug}_${reworkId}.pdf`, content: pdf }] : [],
     });
     mailStatus = res.status;
   }
 
-  appendAuditLog({
-    actor: record.clientEmail || record.clientName,
+  await appendProposalAuditEvent({
+    slug,
+    ref: data.ref,
+    rev: record.rev,
     action: "PROPOSAL_REWORK_REQUESTED",
-    detail: `/p/${slug} R${record.rev} (${reworkId}, total=${worksStr}, mail=${mailStatus})`,
+    actor: record.clientEmail || record.clientName,
     ip,
+    userAgent: req.headers.get("user-agent") || "unknown",
+    detail: `/p/${slug} R${record.rev} (${reworkId}, total=${worksStr}, mail=${mailStatus})`,
+    metadata: { reworkId, clientWorksTotal: record.clientWorksTotal, hasComparisonPdf: Boolean(pdf) },
   });
 
   return Response.json({ ok: true, reworkId, mailStatus });

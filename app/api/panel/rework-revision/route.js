@@ -1,5 +1,5 @@
 import { getClientIp, getCurrentSession } from "@/lib/auth";
-import { appendAuditLog } from "@/lib/db";
+import { appendProposalAuditEvent, computeProposalSha256 } from "@/lib/evidence";
 import { renderInaEmail, sendMail, sendWhatsAppDocument } from "@/lib/mailer";
 import { getProposalAsync, saveProposalAsync } from "@/lib/proposals";
 
@@ -59,17 +59,32 @@ export async function POST(req) {
     });
   }
 
-  // Or apply manual line overrides [{ index, qty, rate }]
+  // Or apply manual line overrides [{ index, include, amount, qty, rate }]
   if (Array.isArray(body.lineOverrides)) {
     for (const ov of body.lineOverrides) {
       if (nextLines[ov.index]) {
-        if (ov.qty != null) {
-          nextLines[ov.index][4] = Number(ov.qty);
-          nextLines[ov.index][6] = Number(ov.qty);
-        }
-        if (ov.rate != null) {
-          nextLines[ov.index][5] = Number(ov.rate);
-          nextLines[ov.index][7] = Number(ov.rate);
+        if (ov.include === false) {
+          nextLines[ov.index][4] = 0;
+          nextLines[ov.index][6] = 0;
+        } else if (ov.amount != null) {
+          const curQty = Number(nextLines[ov.index][6] || nextLines[ov.index][4] || 1) || 1;
+          if (Number(nextLines[ov.index][6] || 0) === 0 && Number(nextLines[ov.index][4] || 0) === 0) {
+            nextLines[ov.index][4] = 1;
+            nextLines[ov.index][6] = 1;
+          }
+          const finalQty = Number(nextLines[ov.index][6] || nextLines[ov.index][4] || 1) || 1;
+          const newRate = Math.round((Number(ov.amount) / finalQty) * 100) / 100;
+          nextLines[ov.index][5] = newRate;
+          nextLines[ov.index][7] = newRate;
+        } else {
+          if (ov.qty != null) {
+            nextLines[ov.index][4] = Number(ov.qty);
+            nextLines[ov.index][6] = Number(ov.qty);
+          }
+          if (ov.rate != null) {
+            nextLines[ov.index][5] = Number(ov.rate);
+            nextLines[ov.index][7] = Number(ov.rate);
+          }
         }
       }
     }
@@ -139,11 +154,22 @@ export async function POST(req) {
     whatsappStatus = waRes.status;
   }
 
-  appendAuditLog({
-    actor: session.uniqueId,
+  await appendProposalAuditEvent({
+    slug,
+    ref: updatedProposal.ref,
+    rev: nextRev,
     action: "PROPOSAL_REWORK_ISSUED",
-    detail: `/p/${slug} bumped R${oldRev} → R${nextRev} (total=₹${Math.round(nextTotal)}, mode=${mode}, mail=${mailStatus})`,
+    actor: session.uniqueId,
     ip: getClientIp(req),
+    userAgent: req.headers.get("user-agent") || "unknown",
+    detail: `/p/${slug} bumped R${oldRev} → R${nextRev} (total=₹${Math.round(nextTotal)}, mode=${mode}, mail=${mailStatus})`,
+    metadata: {
+      previousRev: oldRev,
+      nextRev,
+      contractValue: nextTotal,
+      proposalSha256: computeProposalSha256({ proposal: updatedProposal }),
+      mailStatus,
+    },
   });
 
   return Response.json({

@@ -8,56 +8,30 @@ export default function AdminConsole({ currentUser }) {
   const [error, setError] = useState("");
   const [empForm, setEmpForm] = useState({ uniqueId: "", name: "", email: "", mobile: "", role: "staff", active: true });
   const [saving, setSaving] = useState(false);
-  const [dlData, setDlData] = useState(null);
-  const [dlRemarks, setDlRemarks] = useState({});
+  const [evidenceData, setEvidenceData] = useState(null);
 
   async function load() {
     try {
-      const [res, dlRes] = await Promise.all([fetch("/api/admin/overview"), fetch("/api/admin/digilocker")]);
+      const [res, evRes] = await Promise.all([fetch("/api/admin/overview"), fetch("/api/admin/evidence")]);
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Failed to load admin overview");
       setData(json);
-      if (dlRes.ok) setDlData(await dlRes.json());
+      if (evRes.ok) setEvidenceData(await evRes.json());
     } catch (e) {
       setError(e.message);
     }
   }
 
-  async function toggleRequiredDoc(docId) {
-    if (!dlData) return;
-    const cur = dlData.config.requiredDocs || [];
-    const next = cur.includes(docId) ? cur.filter((x) => x !== docId) : [...cur, docId];
-    const res = await fetch("/api/admin/digilocker", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "config", requiredDocs: next, minRequired: dlData.config.minRequired }),
-    });
-    if (res.ok) {
-      const j = await res.json();
-      setDlData((prev) => ({ ...prev, config: j.config }));
-    }
-  }
-
-  async function updateMinRequired(minVal) {
-    if (!dlData) return;
-    const res = await fetch("/api/admin/digilocker", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "config", requiredDocs: dlData.config.requiredDocs, minRequired: Number(minVal) }),
-    });
-    if (res.ok) {
-      const j = await res.json();
-      setDlData((prev) => ({ ...prev, config: j.config }));
-    }
-  }
-
-  async function handleDlDecision(submissionId, decision) {
-    const res = await fetch("/api/admin/digilocker", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "decision", submissionId, decision, remarks: dlRemarks[submissionId] || "" }),
-    });
-    if (res.ok) await load();
+  async function downloadCertPdf(cert) {
+    const { makeEvidenceCertificatePDF } = await import("@/lib/certificatePdf");
+    const blob = await makeEvidenceCertificatePDF({ certificate: cert });
+    const u = URL.createObjectURL(blob);
+    const l = document.createElement("a");
+    l.href = u;
+    l.download = `ISW_Acceptance_Certificate_${cert.transactionId}.pdf`;
+    document.body.appendChild(l);
+    l.click();
+    l.remove();
   }
 
   useEffect(() => {
@@ -256,88 +230,91 @@ export default function AdminConsole({ currentUser }) {
               </div>
             </section>
 
-            {dlData && (
+            {evidenceData && (
               <section className="isw-card" style={{ gridColumn: "1 / -1" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
                   <div>
-                    <h2 className="t3">DigiLocker Verification Dashboard (2-of-3 Rule)</h2>
+                    <h2 className="t3">Tamper-Evident Acceptance Certificates &amp; Audit Chains</h2>
                     <p className="muted" style={{ fontSize: 13 }}>
-                      Configure required DigiLocker documents and review client submissions (gallery uploads disabled).
+                      Append-only SHA-256 hash-chained records. Read-only for administrators — editing or deleting acceptance records is blocked and logged.
                     </p>
-                  </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", background: "#faf8f5", padding: "8px 12px", borderRadius: 8, border: "1px solid #e7e2da" }}>
-                    {(dlData.availableDocs || []).map((doc) => (
-                      <label key={doc.id} style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 13 }}>
-                        <input
-                          type="checkbox"
-                          checked={(dlData.config.requiredDocs || []).includes(doc.id)}
-                          onChange={() => toggleRequiredDoc(doc.id)}
-                        />
-                        {doc.label}
-                      </label>
-                    ))}
-                    <label style={{ fontSize: 13, marginLeft: 8 }}>
-                      Min required:
-                      <select
-                        value={dlData.config.minRequired}
-                        onChange={(e) => updateMinRequired(e.target.value)}
-                        style={{ marginLeft: 6, padding: "4px 8px" }}
-                      >
-                        <option value={1}>1</option>
-                        <option value={2}>2 (Recommended)</option>
-                        <option value={3}>3</option>
-                      </select>
-                    </label>
                   </div>
                 </div>
 
-                {dlData.submissions?.length > 0 ? (
+                {evidenceData.certificates?.length > 0 ? (
                   <div className="isw-table-scroll" style={{ marginTop: 14 }}>
                     <table className="isw-mini-table">
                       <thead>
-                        <tr><th>Submission</th><th>Client / Proposal</th><th>Shared Documents</th><th>Status</th><th>Admin Decision</th></tr>
+                        <tr>
+                          <th>Transaction ID</th>
+                          <th>Signatory &amp; Company</th>
+                          <th>Verified Contacts (OTP)</th>
+                          <th>Proposal &amp; SHA-256</th>
+                          <th>Chain Integrity</th>
+                          <th>Certificate</th>
+                        </tr>
                       </thead>
                       <tbody>
-                        {dlData.submissions.map((s) => (
-                          <tr key={s.id}>
-                            <td><code>{s.id}</code><br /><span className="muted" style={{ fontSize: 11 }}>{s.mode}</span></td>
-                            <td><strong>{s.holderName}</strong><br /><span className="muted" style={{ fontSize: 11 }}>/p/{s.slug}</span></td>
-                            <td>{(s.documents || []).map((d) => d.label).join(", ")}</td>
-                            <td>
-                              <span className="isw-pill" style={{
-                                background: s.adminDecision === "verified" ? "#eaf7ef" : s.adminDecision === "rejected" ? "#fdeceb" : "#fff8dc",
-                                color: s.adminDecision === "verified" ? "#176335" : s.adminDecision === "rejected" ? "#9b1c1c" : "#9a5b00",
-                              }}>
-                                {s.adminDecision || "pending"}
-                              </span>
-                              {s.adminRemarks && <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>{s.adminRemarks}</div>}
-                            </td>
-                            <td>
-                              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-                                <input
-                                  placeholder="Remarks (optional)"
-                                  value={dlRemarks[s.id] || ""}
-                                  onChange={(e) => setDlRemarks((prev) => ({ ...prev, [s.id]: e.target.value }))}
-                                  style={{ padding: "4px 8px", fontSize: 12, borderRadius: 4, border: "1px solid #ccc", width: 140 }}
-                                />
-                                <button type="button" className="btn" style={{ padding: "4px 8px", fontSize: 11, background: "#eaf7ef", borderColor: "#176335", color: "#176335" }} onClick={() => handleDlDecision(s.id, "verified")}>
-                                  Approve
+                        {evidenceData.certificates.map((cert) => {
+                          const v = evidenceData.chainVerifications?.[cert.proposalSlug];
+                          const intact = v ? v.valid : cert.chainValid !== false;
+                          return (
+                            <tr key={cert.transactionId}>
+                              <td>
+                                <code>{cert.transactionId}</code>
+                                <br />
+                                <span className="muted" style={{ fontSize: 11 }}>{cert.serverTimestampIst}</span>
+                              </td>
+                              <td>
+                                <strong>{cert.clientFullName}</strong>
+                                <br />
+                                <span className="muted" style={{ fontSize: 11 }}>{cert.designation} · {cert.company}</span>
+                              </td>
+                              <td style={{ fontSize: 12 }}>
+                                <div>{cert.verifiedEmail} (<code>{cert.emailOtpRecord?.otpRecordId}</code>)</div>
+                                <div>{cert.verifiedMobile} (<code>{cert.mobileOtpRecord?.otpRecordId}</code>)</div>
+                              </td>
+                              <td style={{ fontSize: 12 }}>
+                                <div><strong>{cert.proposalRef} R{cert.proposalVersion}</strong></div>
+                                <code style={{ fontSize: 11 }}>{String(cert.proposalSha256 || "").slice(0, 18)}…</code>
+                              </td>
+                              <td>
+                                <span
+                                  className="isw-pill"
+                                  style={{
+                                    background: intact ? "#eaf7ef" : "#fdeceb",
+                                    color: intact ? "#176335" : "#9b1c1c",
+                                  }}
+                                >
+                                  {intact ? `INTACT (${v?.totalEvents ?? cert.auditTrail?.length ?? 0} events)` : `BROKEN @ #${v?.brokenAtSeq}`}
+                                </span>
+                                <div className="muted" style={{ fontSize: 11, marginTop: 2 }}>
+                                  IP: {cert.ipAddress}{cert.approxLocation ? ` · ${cert.approxLocation}` : ""}
+                                </div>
+                                {cert.deviceName && (
+                                  <div className="muted" style={{ fontSize: 11 }}>
+                                    Device: {cert.deviceName} ({cert.deviceOs || ""})
+                                  </div>
+                                )}
+                              </td>
+                              <td>
+                                <button
+                                  type="button"
+                                  className="btn"
+                                  style={{ padding: "5px 10px", fontSize: 12 }}
+                                  onClick={() => downloadCertPdf(cert)}
+                                >
+                                  Download PDF
                                 </button>
-                                <button type="button" className="btn" style={{ padding: "4px 8px", fontSize: 11, background: "#fdeceb", borderColor: "#9b1c1c", color: "#9b1c1c" }} onClick={() => handleDlDecision(s.id, "rejected")}>
-                                  Reject
-                                </button>
-                                <button type="button" className="btn" style={{ padding: "4px 8px", fontSize: 11 }} onClick={() => handleDlDecision(s.id, "request_more")}>
-                                  Request More
-                                </button>
-                              </div>
-                            </td>
-                          </tr>
-                        ))}
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
                 ) : (
-                  <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>No DigiLocker submissions yet.</p>
+                  <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>No acceptance evidence certificates recorded yet.</p>
                 )}
               </section>
             )}

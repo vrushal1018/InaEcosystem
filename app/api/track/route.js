@@ -1,5 +1,5 @@
 import { getClientIp } from "@/lib/auth";
-import { appendAuditLog } from "@/lib/db";
+import { appendProposalAuditEvent } from "@/lib/evidence";
 import { sendMail, renderInaEmail } from "@/lib/mailer";
 import { getProposalAsync } from "@/lib/proposals";
 import { checkRateLimit } from "@/lib/rateLimit";
@@ -68,11 +68,16 @@ export async function POST(req) {
     }
   }
 
-  appendAuditLog({
+  await appendProposalAuditEvent({
+    slug,
+    ref: data.ref,
+    rev: data.rev,
+    action: event === "read" ? "CLIENT_OPENED_PROPOSAL" : "CLIENT_UPDATED_PRICING",
     actor: data.client?.email || data.client?.name || "client",
-    action: event === "read" ? "PROPOSAL_READ" : "PROPOSAL_WORKED",
-    detail: `/p/${slug} (${event}, mail=${mailStatus})`,
     ip,
+    userAgent: req.headers.get("user-agent") || "unknown",
+    detail: `/p/${slug} (${event}, mail=${mailStatus})`,
+    metadata: { event, mailStatus },
   });
 
   return Response.json({ ok: true, event, mailStatus });

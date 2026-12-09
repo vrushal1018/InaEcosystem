@@ -19,7 +19,7 @@ function SandboxConsentInner() {
         setCfg(j);
         if (Array.isArray(j.requiredDocs)) setSelected(j.requiredDocs.slice(0, j.minRequired || 2));
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const toggleDoc = (id) => {
